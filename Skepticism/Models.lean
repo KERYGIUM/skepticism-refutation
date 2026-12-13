@@ -221,6 +221,11 @@ theorem restricted_compatible_with_fallible_knowledge :
   ⟨restricted_thesis_true_internal (F := skepticFrame) true, sk_touched_det true,
     touched_not_known_internal (sk_touched_det true), ⟨rfl, sk_believes_det true, trivial⟩⟩
 
+theorem countsNecessaryCertain_and_hypotheses_consistent :
+    CountsNecessaryCertain (F := skepticFrame) internalCert ∧
+      (∀ φ : Claim skepticFrame, Necessary φ → ∀ w, fallibleCert φ w) :=
+  ⟨internalCert_countsNecessary, fun _ _ _ => trivial⟩
+
 theorem retreat_gives_cogito_hypotheses_consistent :
     let T : Claim unitFrame := CannotKnowAnything internalCert
     ClosedUnderMP (F := unitFrame) () ∧

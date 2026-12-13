@@ -21,6 +21,8 @@ about every thesis of that shape at once, and then applies it.
   as certain, believing "nothing can be known for certain" makes it false.
   `retreat_sentence_inconsistent`: "Nothing can be known for certain, and that is my belief"
   is a contradiction.
+* `knows_and`, `countsNecessaryCertain_and`: further conditions on knowledge (justification,
+  basing) fold into the standard; the headline holds whenever necessary truths meet them.
 * `believing_knowsNothing_false`: on the hallucination reading, believing "I know nothing for
   certain" makes it false.
 * `not_knows_cannotKnow`, `not_knows_knowsNothing`: on every standard, nobody knows with
@@ -130,6 +132,26 @@ true: its falsity is a precondition of believing it. -/
 theorem cannotKnow_belief_implies_negation {C : Standard F} (hC : CountsNecessaryCertain C) :
     ∀ w, Believes (CannotKnowAnything C) w → ¬ CannotKnowAnything C w :=
   fun _ hb => believing_cannotKnowAnything_false hC hb
+
+/-! ## Knowledge with further conditions
+
+The definition `Knows` makes certain true belief *sufficient* for knowledge, as the skeptic's
+"knowing = being 100% certain" does. A defender who adds a further condition (justification,
+proper basing, reliability) can fold it into the standard: knowing with standard `C` and further
+condition `X` is knowing with the standard "certain and `X`" (`knows_and`). The headline theorem
+then holds whenever necessary truths meet `X` (`countsNecessaryCertain_and`). -/
+
+/-- Knowing with a standard and a further condition is knowing with the combined standard. -/
+theorem knows_and (C X : Standard F) (φ : Claim F) (w : F.Sit) :
+    Knows (fun ψ v => C ψ v ∧ X ψ v) φ w ↔ Knows C φ w ∧ X φ w :=
+  ⟨fun ⟨ht, hb, hc, hx⟩ => ⟨⟨ht, hb, hc⟩, hx⟩, fun ⟨⟨ht, hb, hc⟩, hx⟩ => ⟨ht, hb, hc, hx⟩⟩
+
+/-- If necessary truths are certain and meet the further condition, the combined standard counts
+necessary truths as certain, so the headline theorem applies to it. -/
+theorem countsNecessaryCertain_and {C X : Standard F} (hC : CountsNecessaryCertain C)
+    (hX : ∀ φ, Necessary φ → ∀ w, X φ w) :
+    CountsNecessaryCertain (fun ψ v => C ψ v ∧ X ψ v) :=
+  fun φ hφ w => ⟨hC φ hφ w, hX φ hφ w⟩
 
 /-! ## "I know nothing for certain" (first person, here and now) -/
 

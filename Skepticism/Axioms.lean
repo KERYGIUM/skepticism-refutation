@@ -68,6 +68,10 @@ depends on anything beyond Lean's three standard axioms (`propext`, `Classical.c
 #assert_standard_axioms Skepticism.believing_cannotKnow_false_infallible
 #print axioms Skepticism.cannotKnow_belief_implies_negation
 #assert_standard_axioms Skepticism.cannotKnow_belief_implies_negation
+#print axioms Skepticism.knows_and
+#assert_standard_axioms Skepticism.knows_and
+#print axioms Skepticism.countsNecessaryCertain_and
+#assert_standard_axioms Skepticism.countsNecessaryCertain_and
 #print axioms Skepticism.knowsNothing_selfIncluding
 #assert_standard_axioms Skepticism.knowsNothing_selfIncluding
 #print axioms Skepticism.knowsNothing_internal
@@ -371,6 +375,8 @@ depends on anything beyond Lean's three standard axioms (`propext`, `Classical.c
 #assert_standard_axioms Skepticism.restricted_position_consistent
 #print axioms Skepticism.restricted_compatible_with_fallible_knowledge
 #assert_standard_axioms Skepticism.restricted_compatible_with_fallible_knowledge
+#print axioms Skepticism.countsNecessaryCertain_and_hypotheses_consistent
+#assert_standard_axioms Skepticism.countsNecessaryCertain_and_hypotheses_consistent
 #print axioms Skepticism.retreat_gives_cogito_hypotheses_consistent
 #assert_standard_axioms Skepticism.retreat_gives_cogito_hypotheses_consistent
 #print axioms Skepticism.knowledge_norm_parts_consistent

@@ -24,6 +24,8 @@
 'Skepticism.believing_cannotKnow_false_internal' does not depend on any axioms
 'Skepticism.believing_cannotKnow_false_infallible' does not depend on any axioms
 'Skepticism.cannotKnow_belief_implies_negation' does not depend on any axioms
+'Skepticism.knows_and' does not depend on any axioms
+'Skepticism.countsNecessaryCertain_and' does not depend on any axioms
 'Skepticism.knowsNothing_selfIncluding' does not depend on any axioms
 'Skepticism.knowsNothing_internal' does not depend on any axioms
 'Skepticism.internal_selfCertifying' does not depend on any axioms
@@ -171,6 +173,7 @@
 'Skepticism.attitude_hypotheses_consistent' does not depend on any axioms
 'Skepticism.restricted_position_consistent' does not depend on any axioms
 'Skepticism.restricted_compatible_with_fallible_knowledge' does not depend on any axioms
+'Skepticism.countsNecessaryCertain_and_hypotheses_consistent' does not depend on any axioms
 'Skepticism.retreat_gives_cogito_hypotheses_consistent' does not depend on any axioms
 'Skepticism.knowledge_norm_parts_consistent' does not depend on any axioms
 'Skepticism.equivalence_refutes_hypotheses_consistent' does not depend on any axioms
