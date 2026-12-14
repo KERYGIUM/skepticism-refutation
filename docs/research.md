@@ -250,15 +250,17 @@ some status. `undermining_self_defeat` and `norm_self_defeat` prove what that sh
 reject) nothing follows. A person who answers "determinism undermines knowledge" with "I already
 believe nothing can be known" has *granted* the bridge; a compatibilist determinist would not.
 
-### 2.6 Transcendental arguments and Stroud
+### 2.6 What survives doubt; transcendental arguments
 
-- **Barry Stroud, "Transcendental Arguments"**, *Journal of Philosophy* 65 (1968), 241–256: a
-  transcendental argument can at most show how we must *believe* things to be, not how they
-  *are*, unless it relies on verificationism. Robert Stern distinguishes "modest" transcendental
-  arguments (about belief or appearance) from "ambitious" ones (about the world)
-  ([Stern, "A Plea for Modesty"](https://eprints.whiterose.ac.uk/id/eprint/81346/2/Erfurtpaperfinal.pdf);
-  [Schüz, *Ergo*](https://journals.publishing.umich.edu/ergo/article/id/4652);
-  [Pereboom, "Transcendental Arguments"](https://derkpereboom.philosophy.cornell.edu/files/2021/04/Transcendental-Arguments.pdf)).
+- **Transcendental arguments** were among the leads in the brief. The project does not test them.
+  The one connection is one of form. The main result argues from something the opponent concedes
+  ("I believe N") to what must then be true ("N is false"): a retorsion argument
+  (`cannotKnow_belief_implies_negation`). Its conclusion concerns knowledge, not the world, so
+  Barry Stroud's objection ("Transcendental Arguments", *Journal of Philosophy* 65, 1968), that
+  such arguments show at most how we must believe things to be, does not bear on it
+  ([Stern, "A Plea for Modesty"](https://eprints.whiterose.ac.uk/id/eprint/81346/2/Erfurtpaperfinal.pdf)).
+  A general Lean module on the form of transcendental arguments was written and then removed as
+  out of scope; it is preserved in commit `4a28742`.
 - **Wittgenstein, *On Certainty***: doubt itself depends on some propositions being exempt from
   doubt; "a doubt that doubted everything would not be a doubt" (§§ 115, 341, 450)
   ([Springer, *Topoi*](https://link.springer.com/article/10.1007/s11245-022-09830-0)).
@@ -287,9 +289,7 @@ hypothesis; and the axiom guard and English-sentence check scripts.
 The transfer has a direction the user may not have expected: the barrier *supports* the skeptic's
 restricted thesis. From premises about one's own mind, nothing one could be hallucinating about
 follows (`barrier`), for every person, theist included. The barrier is not the source of the
-results against the root position; those come from `master`. What the barrier does do for the
-transcendental arguer is state exactly what must be shown (section 2.6 and
-`precondition_iff_untouched`).
+results against the root position; those come from `master`.
 
 ## 3. Sources (links as consulted)
 
@@ -310,7 +310,7 @@ transcendental arguer is state exactly what must be shown (section 2.6 and
 - Lewis–Reichenbach: https://philsci-archive.pitt.edu/2611 ; https://link.springer.com/content/pdf/10.1007%2Fs10670-007-9089-3.pdf
 - Lockie (2018), NDPR: https://ndpr.nd.edu/news/free-will-and-epistemology-a-defence-of-the-transcendental-argument-for-freedom/
 - Plantinga, *Naturalism Defeated?*, NDPR: https://ndpr.nd.edu/news/naturalism-defeated-essays-on-plantinga-s-evolutionary-argument-against-naturalism/
-- Stroud, Stern: https://eprints.whiterose.ac.uk/id/eprint/81346/2/Erfurtpaperfinal.pdf ; https://journals.publishing.umich.edu/ergo/article/id/4652
+- Stroud, Stern: https://eprints.whiterose.ac.uk/id/eprint/81346/2/Erfurtpaperfinal.pdf
 - Apel, Rähme: https://philarchive.org/archive/RHMPIF
 - Augustine, *Contra Academicos*: https://www.cambridge.org/core/journals/traditio/article/st-augustine-against-the-academicians/54E960D23444DD29A585321D9A3976E1
 - Wittgenstein, *On Certainty*: https://link.springer.com/article/10.1007/s11245-022-09830-0

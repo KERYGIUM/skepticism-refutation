@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026. Released under the MIT license.
 -/
-import Skepticism.Transcendental
+import Skepticism.Undermining
 
 /-!
 # Accepting the contradiction

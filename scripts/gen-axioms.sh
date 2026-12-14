@@ -3,7 +3,7 @@
 # line for every theorem in the project, in file order.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-files=(Frame Core Scope Luminosity Necessity Probability Pyrrhonism Undermining Transcendental
+files=(Frame Core Scope Luminosity Necessity Probability Pyrrhonism Undermining
        Paraconsistent Models)
 {
   echo '/-'

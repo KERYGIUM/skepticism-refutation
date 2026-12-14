@@ -125,12 +125,6 @@ theorem headline_known_hypotheses_consistent :
       ¬ CannotKnowAnything internalCert v) true :=
   sk_believes_necessary (headline_necessary internalCert_countsNecessary) true
 
-theorem retorsion_hypotheses_consistent :
-    (∀ w, SelfIncludingAt internalCert (CannotKnowAnything (F := skepticFrame) internalCert) w) ∧
-      (∀ w, SelfCertifyingAt internalCert (CannotKnowAnything (F := skepticFrame) internalCert) w) :=
-  ⟨fun _ => cannotKnow_selfIncluding _ _ trivial,
-    fun w => cannotKnow_selfCertifying internalCert_countsNecessary _ w⟩
-
 /-! ## The cogito and the retreat -/
 
 theorem cogito_hypotheses_consistent : Believes (F := skepticFrame) HasBelief true :=
@@ -276,15 +270,5 @@ theorem undermining_hypotheses_consistent :
   have h1 : w = true := hw
   have h2 : w = false := hs
   exact Bool.noConfusion (h1.symm.trans h2)
-
-/-! ## Transcendental -/
-
-theorem precondition_hypotheses_consistent :
-    PreconditionOfBelief thinkerClaim ∧ Believes (F := thinkerFrame) thinkerClaim true :=
-  ⟨thinkerClaim_precondition, ⟨rfl, rfl⟩⟩
-
-theorem touched_not_precondition_hypotheses_consistent :
-    HasBelief (F := skepticFrame) true ∧ Touched det true :=
-  ⟨⟨det, sk_believes_det true⟩, sk_touched_det true⟩
 
 end Skepticism

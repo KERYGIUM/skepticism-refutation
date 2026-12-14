@@ -10,25 +10,25 @@ expected to be short.
 2. **On a hyperbolic standard, "nothing can be known for certain" is true in every frame.** If no
    claim meets the standard, nothing is known, whatever the world is like and whatever anyone
    believes. Would make precise that this escape leaves the thesis empty of content.
-3. **Transcendental results for any inner starting point.** `precondition_iff_untouched` and
-   `precondition_known_internal` use "having a belief" as the starting point. The same proofs
-   should work for any starting point that is a fact about one's own mind (having experiences,
-   reasoning, using words with meaning).
-4. **TAG as an explicit, labelled hypothesis.** A module stating "God's existence is true in every
-   possible situation in which anyone has beliefs" as a named assumption, and proving what
-   follows from it. Conditional by design: the assumption carries all the weight.
-5. **Every hedge is a claim about oneself.** "I am unsure whether X", "it appears to me that X"
+3. **Every hedge is a claim about oneself.** "I am unsure whether X", "it appears to me that X"
    and "for all I can tell, X might be true" each depend only on the speaker's mental state. So,
    by `internal_true_believed_known`, each is known for certain when it is true and held (on the
    hallucination reading), and so each, held truly, makes N false. One-line lemmas per hedge.
    Would support a headline: no retreat to a weaker way of speaking gets below certainty.
-6. **What it takes for N to be true of a person.** On the hallucination reading, a person of whom
+4. **What it takes for N to be true of a person.** On the hallucination reading, a person of whom
    "I know nothing for certain" is true holds no true claim about their own mind and no necessary
    truth. Composition of `internal_true_believed_known` and `internalCert_countsNecessary`. This
    is the precise version of "only someone with no beliefs about himself could have N be true of
    him": it concerns N being *true of* a person, not the person being consistent. Also decide
    whether to model "I doubt X" read as "X is probably false".
-7. **N is false wherever believing it is merely possible.** Since N is the same in every
+5. **N is false wherever believing it is merely possible.** Since N is the same in every
    situation, if the person believes N in any situation counted as possible, N is false in every
    situation, including ones where nobody believes it. Follows from `believing_cannotKnow_false`
    and `cannotKnow_necessary_of_true`.
+
+## Not theorems
+
+6. **Wording "can" versus "possible".** The docs use the holder's word "can" in N. "Possible" may
+   read more clearly ("in no possible situation is anything known for certain").
+7. **Ancient passages.** Sextus, Cicero and Augustine are cited by section number; their exact
+   wording could not be checked online in this session. Verify against an edition.

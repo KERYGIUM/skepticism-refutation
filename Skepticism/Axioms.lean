@@ -280,29 +280,6 @@ depends on anything beyond Lean's three standard axioms (`propext`, `Classical.c
 #assert_standard_axioms Skepticism.knowledge_norm_excludes_thesis
 #print axioms Skepticism.undermining_needs_bridge
 #assert_standard_axioms Skepticism.undermining_needs_bridge
--- Skepticism/Transcendental.lean
-#print axioms Skepticism.hasBelief_precondition
-#assert_standard_axioms Skepticism.hasBelief_precondition
-#print axioms Skepticism.precondition_iff_untouched
-#assert_standard_axioms Skepticism.precondition_iff_untouched
-#print axioms Skepticism.precondition_known_internal
-#assert_standard_axioms Skepticism.precondition_known_internal
-#print axioms Skepticism.precondition_known_infallible
-#assert_standard_axioms Skepticism.precondition_known_infallible
-#print axioms Skepticism.touched_not_precondition
-#assert_standard_axioms Skepticism.touched_not_precondition
-#print axioms Skepticism.stroud_gap
-#assert_standard_axioms Skepticism.stroud_gap
-#print axioms Skepticism.retorsion_cannotKnow
-#assert_standard_axioms Skepticism.retorsion_cannotKnow
-#print axioms Skepticism.retorsion
-#assert_standard_axioms Skepticism.retorsion
-#print axioms Skepticism.thinkerClaim_not_necessary
-#assert_standard_axioms Skepticism.thinkerClaim_not_necessary
-#print axioms Skepticism.thinkerClaim_precondition
-#assert_standard_axioms Skepticism.thinkerClaim_precondition
-#print axioms Skepticism.thinker_precondition_known
-#assert_standard_axioms Skepticism.thinker_precondition_known
 -- Skepticism/Paraconsistent.lean
 #print axioms Skepticism.lp_denial_compatible
 #assert_standard_axioms Skepticism.lp_denial_compatible
@@ -351,8 +328,6 @@ depends on anything beyond Lean's three standard axioms (`propext`, `Classical.c
 #assert_standard_axioms Skepticism.retreat_sentence_firstPerson_halves_consistent
 #print axioms Skepticism.headline_known_hypotheses_consistent
 #assert_standard_axioms Skepticism.headline_known_hypotheses_consistent
-#print axioms Skepticism.retorsion_hypotheses_consistent
-#assert_standard_axioms Skepticism.retorsion_hypotheses_consistent
 #print axioms Skepticism.cogito_hypotheses_consistent
 #assert_standard_axioms Skepticism.cogito_hypotheses_consistent
 #print axioms Skepticism.retreat_hypotheses_consistent
@@ -391,7 +366,3 @@ depends on anything beyond Lean's three standard axioms (`propext`, `Classical.c
 #assert_standard_axioms Skepticism.mixed_stance_parts_consistent
 #print axioms Skepticism.undermining_hypotheses_consistent
 #assert_standard_axioms Skepticism.undermining_hypotheses_consistent
-#print axioms Skepticism.precondition_hypotheses_consistent
-#assert_standard_axioms Skepticism.precondition_hypotheses_consistent
-#print axioms Skepticism.touched_not_precondition_hypotheses_consistent
-#assert_standard_axioms Skepticism.touched_not_precondition_hypotheses_consistent

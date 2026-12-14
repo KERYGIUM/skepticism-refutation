@@ -127,17 +127,6 @@
 'Skepticism.not_knows_knowsNothing'' does not depend on any axioms
 'Skepticism.knowledge_norm_excludes_thesis' does not depend on any axioms
 'Skepticism.undermining_needs_bridge' does not depend on any axioms
-'Skepticism.hasBelief_precondition' does not depend on any axioms
-'Skepticism.precondition_iff_untouched' depends on axioms: [propext, Classical.choice, Quot.sound]
-'Skepticism.precondition_known_internal' does not depend on any axioms
-'Skepticism.precondition_known_infallible' does not depend on any axioms
-'Skepticism.touched_not_precondition' does not depend on any axioms
-'Skepticism.stroud_gap' does not depend on any axioms
-'Skepticism.retorsion_cannotKnow' does not depend on any axioms
-'Skepticism.retorsion' does not depend on any axioms
-'Skepticism.thinkerClaim_not_necessary' does not depend on any axioms
-'Skepticism.thinkerClaim_precondition' does not depend on any axioms
-'Skepticism.thinker_precondition_known' does not depend on any axioms
 'Skepticism.lp_denial_compatible' does not depend on any axioms
 'Skepticism.classical_denial_excludes' does not depend on any axioms
 'Skepticism.lp_exclusion_iff' depends on axioms: [propext]
@@ -161,7 +150,6 @@
 'Skepticism.rustic_knowsNothing' does not depend on any axioms
 'Skepticism.retreat_sentence_firstPerson_halves_consistent' does not depend on any axioms
 'Skepticism.headline_known_hypotheses_consistent' does not depend on any axioms
-'Skepticism.retorsion_hypotheses_consistent' does not depend on any axioms
 'Skepticism.cogito_hypotheses_consistent' does not depend on any axioms
 'Skepticism.retreat_hypotheses_consistent' does not depend on any axioms
 'Skepticism.sk_not_believes_notDet' does not depend on any axioms
@@ -181,5 +169,3 @@
 'Skepticism.pyrrhonist_no_open_belief_hypotheses_consistent' depends on axioms: [propext]
 'Skepticism.mixed_stance_parts_consistent' depends on axioms: [propext]
 'Skepticism.undermining_hypotheses_consistent' does not depend on any axioms
-'Skepticism.precondition_hypotheses_consistent' does not depend on any axioms
-'Skepticism.touched_not_precondition_hypotheses_consistent' does not depend on any axioms

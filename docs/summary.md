@@ -73,9 +73,6 @@ These are the readings a person might mean:
 - A person takes the Pyrrhonian stance if they suspend judgement on every claim their mind leaves open. [`PyrrhonianAt`]
 - A thesis undermines a status if, wherever it is true, no belief has that status. [`Undermines`]
 - A person follows the norm of a status if every belief they hold has that status. [`FollowsNorm`]
-- A claim is a precondition of belief if it is true in every situation in which the person has a belief. [`PreconditionOfBelief`]
-- Belief in a claim is required if the person believes it in every situation in which they have a belief. [`BeliefRequired`]
-- A claim is a precondition of believing a thesis if it is true in every situation in which the person believes the thesis. [`PreconditionOfBelieving`]
 - In LP, a claim is accepted if its value is true only or both. [`LP.Accepted`]
 
 ## 3. The main result
@@ -100,8 +97,7 @@ The theorem holds on the hallucination reading [`believing_cannotKnow_false_inte
 infallibility reading [`believing_cannotKnow_false_infallible`], on the probability reading with
 normalized credences [`believing_cannotKnow_false_prob`], and on every indistinguishability
 relation [`believing_cannotKnow_false_rel`]. Put the other way round: wherever someone believes
-the thesis, the thesis is false; its falsity is a precondition of believing it
-[`retorsion_cannotKnow`].
+the thesis, the thesis is false [`cannotKnow_belief_implies_negation`].
 
 **If knowledge needs more than certain true belief.** The results above take "knowing" to be
 being 100% certain of something true, as the position itself does. If someone adds a further
@@ -256,23 +252,7 @@ a claim's negation rules the claim out exactly when the claim's value is not "bo
 [`lp_exclusion_iff`]. So whoever escapes by accepting contradictions can no longer use "you are
 wrong" to rule out "you are right".
 
-## 9. Transcendental arguments (proved)
-
-- A claim is a precondition of belief exactly when, wherever the person has a belief, they could
-  not be hallucinating about it [`precondition_iff_untouched`]. "I have a belief" is one
-  [`hasBelief_precondition`].
-- On both readings, whoever believes a precondition of belief knows it with certainty
-  [`precondition_known_internal`, `precondition_known_infallible`].
-- Granting "we could be hallucinating about φ", where one has beliefs, is denying that φ is a
-  precondition of belief [`touched_not_precondition`].
-- That everyone with beliefs must believe a claim does not make it a precondition of belief; one
-  could still be hallucinating about it [`stroud_gap`].
-- A claim about the world that is not a necessary truth can be a precondition of belief, and is
-  then known with certainty by whoever believes it [`thinker_precondition_known`].
-- The project's main result has this form: the falsity of a self-including, self-certifying
-  thesis is a precondition of believing it [`retorsion`, `retorsion_cannotKnow`].
-
-## 10. Checks
+## 9. Checks
 
 - No hypothesis set is contradictory: `Skepticism/Models.lean` gives, for each main theorem, a
   concrete case in which all of its hypotheses hold together; for theorems that state a

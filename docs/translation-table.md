@@ -58,9 +58,6 @@ and in `docs/summary.md`; `scripts/check-english.sh` checks this.
 | `PyrrhonianAt w` (`Pyrrhonism`) | `∀ φ, Open φ w → Suspends φ w` | A person takes the Pyrrhonian stance if they suspend judgement on every claim their mind leaves open. |
 | `Undermines T S` (`Undermining`) | `∀ w, T w → ∀ φ, ¬ S φ w` | A thesis undermines a status if, wherever it is true, no belief has that status. |
 | `FollowsNorm S w` (`Undermining`) | `∀ φ, Believes φ w → S φ w` | A person follows the norm of a status if every belief they hold has that status. |
-| `PreconditionOfBelief φ` (`Transcendental`) | `∀ w, HasBelief w → φ w` | A claim is a precondition of belief if it is true in every situation in which the person has a belief. |
-| `BeliefRequired φ` (`Transcendental`) | `∀ w, HasBelief w → Believes φ w` | Belief in a claim is required if the person believes it in every situation in which they have a belief. |
-| `PreconditionOfBelieving T ψ` (`Transcendental`) | `∀ w, Believes T w → ψ w` | A claim is a precondition of believing a thesis if it is true in every situation in which the person believes the thesis. |
 | `fallibleCert` (`Models`) | `fun _ _ => True` | On the fallibilist standard, every claim is certain enough: knowledge is simply true belief. |
 | `LP.Accepted` (`Paraconsistent`) | `trueOnly ↦ True`, `both ↦ True`, `falseOnly ↦ False` | In LP, a claim is accepted if its value is true only or both. |
 
@@ -85,7 +82,7 @@ and in `docs/summary.md`; `scripts/check-english.sh` checks this.
 | `second_retreat_collapses` | `Believes (Believes φ) w → ¬ Knows internalCert (Believes φ) w → ¬ Believes φ w` | On the hallucination reading, whoever believes that they believe p but is not certain of it does not believe p. |
 | `retreat_gives_cogito`, `retreat_refutes_infallible` | `ClosedUnderMP w → Believes (fun v => Believes T v → HasBelief v) w → Believes (Believes T) w → …` | "That is my belief", plus one modus ponens from a necessary truth, gives "I have a belief", which refutes "I know nothing for certain" on the infallibility reading. |
 | `accepting_the_theorem` | `ClosedUnderMP w → Believes T w → Believes (Believes T) w → Believes (fun v => Believes T v → ¬ T v) w → Believes T w ∧ Believes (fun v => ¬ T v) w` | Whoever believes the thesis, that it is their belief, and the theorem's conclusion, and reasons by modus ponens, believes both the thesis and its negation. |
-| `retorsion_cannotKnow` | `CountsNecessaryCertain C → PreconditionOfBelieving (CannotKnowAnything C) (fun w => ¬ CannotKnowAnything C w)` | The falsity of "nothing can be known for certain" is a precondition of believing it. |
+| `cannotKnow_belief_implies_negation` | `CountsNecessaryCertain C → ∀ w, Believes (CannotKnowAnything C) w → ¬ CannotKnowAnything C w` | Wherever "nothing can be known for certain" is believed, it is false. |
 | `report_excludes_nothing` | `Believes φ w → Touched φ w → ∃ v, Believes φ v ∧ ¬ φ v` | If one could be hallucinating about p, "I believe p" is compatible with "not p". |
 | `attitude_independent` | `(¬ ∃ v, ∀ γ, Γ γ → γ v) → (∀ γ, Γ γ → Believes γ w) → ∃ γ, Γ γ ∧ Believes γ w ∧ ¬ γ w` | Whoever believes every member of a set of claims that cannot all be true believes something false. |
 | `not_touched_of_necessary`, `not_touched_of_internal` | `Necessary φ → ¬ Touched φ w`; `Internal ψ → ψ w → ¬ Touched ψ w` | The hallucination premise never reaches a necessary truth or a true claim about one's own mind. |
@@ -104,8 +101,4 @@ and in `docs/summary.md`; `scripts/check-english.sh` checks this.
 | `undermining_self_defeat`, `norm_self_defeat` | `Undermines T S → S T w → ¬ T w`; `Undermines T S → FollowsNorm S w → Believes T w → ¬ T w` | A belief with a status, in a thesis that undermines that status, is a belief in a falsehood. |
 | `undermining_needs_bridge` | a frame where `T` is true and believed, every belief has status `S`, and `¬ Undermines T S` | Without the premise that the thesis undermines the status, nothing follows. |
 | `knowledge_norm_excludes_thesis` | `FollowsNorm (Knows C) w → ¬ Believes (KnowsNothing C) w` | Whoever believes only what they know with certainty cannot believe "I know nothing for certain". |
-| `precondition_iff_untouched` | `PreconditionOfBelief φ ↔ ∀ w, HasBelief w → ¬ Touched φ w` | A claim is a precondition of belief exactly when one can never be hallucinating about it while having beliefs. |
-| `precondition_known_internal`, `_infallible` | `PreconditionOfBelief φ → Believes φ w → Knows C φ w` | Whoever believes a precondition of belief knows it with certainty. |
-| `touched_not_precondition` | `HasBelief w → Touched φ w → ¬ PreconditionOfBelief φ` | Granting "we could be hallucinating about φ", where one has beliefs, is denying that φ is a precondition of belief. |
-| `stroud_gap` | `BeliefRequired φ ∧ ¬ PreconditionOfBelief φ ∧ Touched φ true` (in `stroudFrame`) | That belief in a claim is required does not make the claim a precondition of belief. |
 | `lp_denial_compatible`, `lp_exclusion_iff` | `∃ x : LP, x.Accepted ∧ x.neg.Accepted`; `(x.neg.Accepted → ¬ x.Accepted) ↔ x ≠ .both` | In LP a claim and its negation can both be accepted; a denial excludes only where the value is not "both". |

@@ -77,6 +77,8 @@ theorem behind each headline is named in brackets; open questions not yet proved
    `restricted_thesis_known`, `restricted_position_consistent`].
 9. **It holds for everyone alike.** Every valid argument anyone gives for a claim they could be
    hallucinating about has a premise they could be hallucinating about [`uncertainty_inherits`].
+   Put the other way round: nothing one could be hallucinating about follows from premises one
+   could not be hallucinating about [`barrier`].
 
 ### Pyrrhonism: suspending judgement
 
@@ -110,24 +112,9 @@ theorem behind each headline is named in brackets; open questions not yet proved
     appears" is belief under another name, headlines 1 and 2 apply to him in full
     [`believing_cannotKnow_false`].
 
-### Transcendental arguments
-
-17. **"φ is true wherever anyone has beliefs" and "I could be hallucinating about φ" cannot both be
-    held** [`touched_not_precondition`, `precondition_iff_untouched`].
-18. **If a claim is true wherever anyone has beliefs, whoever believes it knows it for certain**
-    [`precondition_known_internal`, `precondition_known_infallible`].
-19. **Headline 1 is itself an argument of this kind:** from "someone believes N" to "N is false"
-    [`retorsion_cannotKnow`].
-20. **Nothing one could be hallucinating about follows from premises one could not be
-    hallucinating about** [`barrier`]. So an argument from "I believe" to God's existence needs a
-    bridge premise beyond facts about one's own mind: that God's existence is true in every
-    possible situation in which anyone has beliefs. If that premise holds, God's existence is
-    something no one with beliefs could be hallucinating about [`precondition_iff_untouched`].
-    This project contains no such premise and argues neither for nor against it.
-
 ### What all of this depends on
 
-21. **The holder's own definition: believing something true, with certainty, is knowing it.**
+17. **The holder's own definition: believing something true, with certainty, is knowing it.**
     Adding further conditions to knowing changes the results only if the added condition can fail
     even for logic and arithmetic [`knows_and`, `countsNecessaryCertain_and`,
     `hyperbolic_escape`].
@@ -149,7 +136,7 @@ theorem behind each headline is named in brackets; open questions not yet proved
 |---|---|---|---|
 | **Negative dogmatism**: "I *know* nothing can be known for certain" | Impossible, on every standard whatever. | 1 | `not_knows_cannotKnow`, `not_knows_knowsNothing` |
 | **The root, stated with the retreat**: "Nothing can be known for certain, and that is my belief" | The sentence can never be true, on every standard that counts necessary truths as certain. | 1 | `retreat_sentence_inconsistent` |
-| **The root, held as a belief** | The belief is false whenever it is held; its falsity is a precondition of holding it. | 2 | `believing_cannotKnow_false` (+ `_internal`, `_infallible`, `_prob`, `_rel`), `retorsion_cannotKnow` |
+| **The root, held as a belief** | The belief is false whenever it is held. | 2 | `believing_cannotKnow_false` (+ `_internal`, `_infallible`, `_prob`, `_rel`), `cannotKnow_belief_implies_negation` |
 | **Knowledge needs more than certain true belief** (justification, proper basing) | The headline holds whenever necessary truths meet the extra condition. If they do not, the thesis can survive, as on the hyperbolic standard below; if the reason is that *no* belief meets the condition, it is an undermining thesis (below). | 2 (when the condition holds of necessary truths) | `knows_and`, `countsNecessaryCertain_and`; `hyperbolic_escape` |
 | **"Probably nothing can be known"** (coherent credences) | Credence in the thesis must be the top value or the bottom value. With the top value plus belief, the headline theorem applies. | 1 | `thesis_credence_extreme`, `believing_cannotKnow_false_prob` |
 | **First person, "I know nothing for certain"**, hallucination reading | False whenever believed; "…and that is my belief" can never be true. | 1 | `believing_knowsNothing_false`, `retreat_sentence_inconsistent_firstPerson`, `equivalence_refutes` |
@@ -212,21 +199,11 @@ Each item is a proved counterexample or limit.
 
 ## 5. Connection to transcendental arguments
 
-- The main result is itself an argument of transcendental form: the falsity of "nothing can be
-  known for certain" is a precondition of believing it (`retorsion_cannotKnow`, `retorsion`).
-- A claim is a precondition of belief exactly when, wherever anyone has beliefs, they could not be
-  hallucinating about it (`precondition_iff_untouched`). Whoever believes such a claim knows it
-  with certainty (`precondition_known_internal`, `precondition_known_infallible`). A claim about
-  the world, not a necessary truth, can be one (`thinker_precondition_known`).
-- Granting "we could be hallucinating about φ", where one has beliefs, is denying that φ is a
-  precondition of belief (`touched_not_precondition`). So a transcendental argument for a claim,
-  and the skeptic's hallucination premise for the same claim, are direct contradictories.
-- Stroud's objection, as a theorem: that everyone with beliefs must *believe* a claim does not make
-  it a precondition of belief (`stroud_gap`).
-- What is **not** proved here: that any particular claim about the world, God's existence
-  included, is a precondition of belief. The project states exactly what such an argument must
-  establish (`precondition_iff_untouched`). It also proves that this cannot be derived from
-  premises about one's own mind alone (`barrier`).
+The project does not test transcendental arguments. The one connection is one of form: the main
+result argues from something the opponent concedes ("I believe N") to what must then be true
+("N is false"), which is the shape philosophers call a retorsion argument
+(`cannotKnow_belief_implies_negation`). A general module on the form of transcendental arguments
+was written and then removed as out of scope; it is preserved in commit `4a28742`.
 
 ## 6. Files
 
@@ -240,7 +217,6 @@ Each item is a proved counterexample or limit.
 | `Skepticism/Probability.lean` | Credence readings, Lewis's dictum, extreme credence in the thesis. |
 | `Skepticism/Pyrrhonism.lean` | Suspension, the urbane and rustic Pyrrhonist, the mixed stance. |
 | `Skepticism/Undermining.lean` | Undermining theses (determinism, evolution) and their bridge premise. |
-| `Skepticism/Transcendental.lean` | Preconditions of belief, Stroud's gap, retorsion. |
 | `Skepticism/Paraconsistent.lean` | The LP escape. |
 | `Skepticism/Models.lean` | Non-vacuity: a model for the hypotheses of every main theorem. |
 | `Skepticism/Axioms.lean`, `AxiomCheck.lean` | Axiom audit; the build fails on any non-standard axiom or `sorry`. |
