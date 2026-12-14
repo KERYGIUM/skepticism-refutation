@@ -68,6 +68,10 @@ depends on anything beyond Lean's three standard axioms (`propext`, `Classical.c
 #assert_standard_axioms Skepticism.believing_cannotKnow_false_infallible
 #print axioms Skepticism.cannotKnow_belief_implies_negation
 #assert_standard_axioms Skepticism.cannotKnow_belief_implies_negation
+#print axioms Skepticism.cannotKnow_false_if_believable
+#assert_standard_axioms Skepticism.cannotKnow_false_if_believable
+#print axioms Skepticism.cannotKnow_true_only_if_unbelievable
+#assert_standard_axioms Skepticism.cannotKnow_true_only_if_unbelievable
 #print axioms Skepticism.knows_and
 #assert_standard_axioms Skepticism.knows_and
 #print axioms Skepticism.countsNecessaryCertain_and
@@ -108,6 +112,10 @@ depends on anything beyond Lean's three standard axioms (`propext`, `Classical.c
 #assert_standard_axioms Skepticism.retreat_conditional_necessary
 #print axioms Skepticism.retreat_refutes_infallible
 #assert_standard_axioms Skepticism.retreat_refutes_infallible
+#print axioms Skepticism.believing_noBeliefs_false
+#assert_standard_axioms Skepticism.believing_noBeliefs_false
+#print axioms Skepticism.noBeliefs_not_believed
+#assert_standard_axioms Skepticism.noBeliefs_not_believed
 #print axioms Skepticism.internal_true_believed_known
 #assert_standard_axioms Skepticism.internal_true_believed_known
 #print axioms Skepticism.retreat_known
@@ -141,6 +149,14 @@ depends on anything beyond Lean's three standard axioms (`propext`, `Classical.c
 #assert_standard_axioms Skepticism.restricted_thesis_true_infallible
 #print axioms Skepticism.restricted_thesis_known
 #assert_standard_axioms Skepticism.restricted_thesis_known
+#print axioms Skepticism.knowsNothing_iff_all_touched
+#assert_standard_axioms Skepticism.knowsNothing_iff_all_touched
+#print axioms Skepticism.cannotKnow_iff_all_touched
+#assert_standard_axioms Skepticism.cannotKnow_iff_all_touched
+#print axioms Skepticism.knowsNothing_no_true_inner_belief
+#assert_standard_axioms Skepticism.knowsNothing_no_true_inner_belief
+#print axioms Skepticism.knowsNothing_no_necessary_belief
+#assert_standard_axioms Skepticism.knowsNothing_no_necessary_belief
 #print axioms Skepticism.certain_of_valid
 #assert_standard_axioms Skepticism.certain_of_valid
 #print axioms Skepticism.barrier
@@ -205,6 +221,10 @@ depends on anything beyond Lean's three standard axioms (`propext`, `Classical.c
 #assert_standard_axioms Skepticism.hyperbolic_not_countsNecessary
 #print axioms Skepticism.hyperbolic_escape
 #assert_standard_axioms Skepticism.hyperbolic_escape
+#print axioms Skepticism.hyperbolic_thesis_true
+#assert_standard_axioms Skepticism.hyperbolic_thesis_true
+#print axioms Skepticism.hyperbolic_rules_out_nothing
+#assert_standard_axioms Skepticism.hyperbolic_rules_out_nothing
 #print axioms Skepticism.report_believes_top_iff
 #assert_standard_axioms Skepticism.report_believes_top_iff
 #print axioms Skepticism.infallible_report_not_known
@@ -267,6 +287,47 @@ depends on anything beyond Lean's three standard axioms (`propext`, `Classical.c
 #assert_standard_axioms Skepticism.rustic_cannotKnow
 #print axioms Skepticism.rustic_suspends_thesis
 #assert_standard_axioms Skepticism.rustic_suspends_thesis
+-- Skepticism/Hedges.lean
+#print axioms Skepticism.ofMind_internal
+#assert_standard_axioms Skepticism.ofMind_internal
+#print axioms Skepticism.suspends_internal
+#assert_standard_axioms Skepticism.suspends_internal
+#print axioms Skepticism.appearsTo_internal
+#assert_standard_axioms Skepticism.appearsTo_internal
+#print axioms Skepticism.mightBe_internal
+#assert_standard_axioms Skepticism.mightBe_internal
+#print axioms Skepticism.doubtful_internal
+#assert_standard_axioms Skepticism.doubtful_internal
+#print axioms Skepticism.hedges_internal_for_every_claim
+#assert_standard_axioms Skepticism.hedges_internal_for_every_claim
+#print axioms Skepticism.unsure_known
+#assert_standard_axioms Skepticism.unsure_known
+#print axioms Skepticism.appears_known
+#assert_standard_axioms Skepticism.appears_known
+#print axioms Skepticism.mightBe_known
+#assert_standard_axioms Skepticism.mightBe_known
+#print axioms Skepticism.doubtful_known
+#assert_standard_axioms Skepticism.doubtful_known
+#print axioms Skepticism.true_belief_about_self_refutes
+#assert_standard_axioms Skepticism.true_belief_about_self_refutes
+#print axioms Skepticism.unsure_refutes
+#assert_standard_axioms Skepticism.unsure_refutes
+#print axioms Skepticism.appears_refutes
+#assert_standard_axioms Skepticism.appears_refutes
+#print axioms Skepticism.mightBe_refutes
+#assert_standard_axioms Skepticism.mightBe_refutes
+#print axioms Skepticism.doubtful_refutes
+#assert_standard_axioms Skepticism.doubtful_refutes
+#print axioms Skepticism.tiger_believes_necessary
+#assert_standard_axioms Skepticism.tiger_believes_necessary
+#print axioms Skepticism.tiger_unsure
+#assert_standard_axioms Skepticism.tiger_unsure
+#print axioms Skepticism.tiger_mightBe
+#assert_standard_axioms Skepticism.tiger_mightBe
+#print axioms Skepticism.tiger_doubtful
+#assert_standard_axioms Skepticism.tiger_doubtful
+#print axioms Skepticism.tiger_contrast
+#assert_standard_axioms Skepticism.tiger_contrast
 -- Skepticism/Undermining.lean
 #print axioms Skepticism.undermining_self_defeat
 #assert_standard_axioms Skepticism.undermining_self_defeat
@@ -366,3 +427,17 @@ depends on anything beyond Lean's three standard axioms (`propext`, `Classical.c
 #assert_standard_axioms Skepticism.mixed_stance_parts_consistent
 #print axioms Skepticism.undermining_hypotheses_consistent
 #assert_standard_axioms Skepticism.undermining_hypotheses_consistent
+#print axioms Skepticism.rustic_noBeliefs
+#assert_standard_axioms Skepticism.rustic_noBeliefs
+#print axioms Skepticism.noBeliefs_hypotheses_consistent
+#assert_standard_axioms Skepticism.noBeliefs_hypotheses_consistent
+#print axioms Skepticism.cannotKnow_false_if_believable_hypotheses_consistent
+#assert_standard_axioms Skepticism.cannotKnow_false_if_believable_hypotheses_consistent
+#print axioms Skepticism.cannotKnow_true_only_if_unbelievable_hypotheses_consistent
+#assert_standard_axioms Skepticism.cannotKnow_true_only_if_unbelievable_hypotheses_consistent
+#print axioms Skepticism.knowsNothing_corollaries_hypotheses_consistent
+#assert_standard_axioms Skepticism.knowsNothing_corollaries_hypotheses_consistent
+#print axioms Skepticism.worldOnly_knowsNothing
+#assert_standard_axioms Skepticism.worldOnly_knowsNothing
+#print axioms Skepticism.hyperbolic_ignores_error
+#assert_standard_axioms Skepticism.hyperbolic_ignores_error

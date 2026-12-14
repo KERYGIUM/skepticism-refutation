@@ -271,4 +271,78 @@ theorem undermining_hypotheses_consistent :
   have h2 : w = false := hs
   exact Bool.noConfusion (h1.symm.trans h2)
 
+/-! ## "I have no beliefs" -/
+
+/-- The no-belief Pyrrhonist has no beliefs and does not believe that he has none. -/
+theorem rustic_noBeliefs (w : rusticFrame.Sit) :
+    NoBeliefs (F := rusticFrame) w ∧ ¬ Believes (F := rusticFrame) NoBeliefs w :=
+  ⟨fun ⟨_, h⟩ => h, id⟩
+
+theorem noBeliefs_hypotheses_consistent : Believes (F := unitFrame) NoBeliefs () := trivial
+
+/-! ## "Nothing can be known for certain" and the mere possibility of believing it -/
+
+theorem cannotKnow_false_if_believable_hypotheses_consistent :
+    CountsNecessaryCertain (F := skepticFrame) internalCert ∧
+      ∃ u, (fun _ => True) u ∧
+        Believes (CannotKnow (F := skepticFrame) internalCert (fun _ => True)) u :=
+  ⟨internalCert_countsNecessary, true, trivial,
+    sk_believes_cannotKnow internalCert_countsNecessary true⟩
+
+theorem cannotKnow_true_only_if_unbelievable_hypotheses_consistent :
+    CannotKnow (F := rusticFrame) internalCert (fun _ => True) true :=
+  rustic_cannotKnow _ true
+
+/-! ## What it takes for "I know nothing for certain" to be true of a person -/
+
+theorem knowsNothing_corollaries_hypotheses_consistent :
+    KnowsNothing (F := rusticFrame) internalCert true ∧
+      Internal (F := rusticFrame) (fun _ => True) ∧ Necessary (F := rusticFrame) (fun _ => True) :=
+  ⟨rustic_knowsNothing _ true, fun _ _ _ => Iff.rfl, fun _ => trivial⟩
+
+/-- Two situations, one mental state; the person believes exactly "the situation is `true`" (say,
+"there is a chair here"). -/
+def worldOnlyFrame : Frame.{0, 0} where
+  Sit := Bool
+  Mind := Unit
+  mind := fun _ => ()
+  bel := fun _ φ => ∀ v, φ v ↔ v = true
+
+/-- **A person can have beliefs and still be someone of whom "I know nothing for certain" is
+true**: here the person believes a claim about the world, could be hallucinating about it, and
+believes nothing else. -/
+theorem worldOnly_knowsNothing :
+    HasBelief (F := worldOnlyFrame) true ∧ KnowsNothing (F := worldOnlyFrame) internalCert true := by
+  refine ⟨⟨fun v => v = true, fun _ => Iff.rfl⟩, ?_⟩
+  apply knowsNothing_iff_all_touched.mpr
+  intro φ hb
+  exact ⟨false, rfl, fun h => Bool.noConfusion ((hb false).mp h)⟩
+
+/-! ## The hyperbolic standard ignores the difference between right and wrong -/
+
+/-- Two situations, one mental state; the person believes exactly the necessary claims. -/
+def necFrame : Frame.{0, 0} where
+  Sit := Bool
+  Mind := Unit
+  mind := fun _ => ()
+  bel := fun _ φ => ∀ v, φ v
+
+/-- **On the hyperbolic standard, "knows nothing" is the verdict both for someone who cannot be
+wrong and for someone who believes a contradiction.** In `necFrame` the person has beliefs, and
+every one of them is known with certainty on the hallucination and infallibility readings; in
+`skepticFrame` the person believes a claim that is false in every situation. On the hyperbolic
+standard both know nothing. -/
+theorem hyperbolic_ignores_error :
+    Believes (F := necFrame) HasBelief true ∧
+      (∀ φ, Believes (F := necFrame) φ true →
+        Knows internalCert φ true ∧ Knows infallibleCert φ true) ∧
+      KnowsNothing (F := necFrame) hyperbolicCert true ∧
+      (∃ φ : Claim skepticFrame, Believes φ true ∧ ∀ v, ¬ φ v) ∧
+      KnowsNothing (F := skepticFrame) hyperbolicCert true := by
+  refine ⟨fun _ => ⟨fun _ => True, fun _ => trivial⟩, ?_, fun _ hk => hk.2.2, ?_,
+    fun _ hk => hk.2.2⟩
+  · intro φ hb
+    exact ⟨⟨hb true, hb, fun v _ => hb v⟩, ⟨hb true, hb, fun v _ => hb v⟩⟩
+  · exact ⟨fun _ => False, sk_believes_impossible (fun _ h => h) true, fun _ h => h⟩
+
 end Skepticism

@@ -21,6 +21,10 @@ some version of the skeptical thesis survives.
 * `hyperbolic_escape`: on a standard by which not even necessary truths are certain, a person can
   believe "nothing can be known for certain" truly. So `believing_cannotKnow_false` needs its
   hypothesis that necessary truths count as certain.
+* `hyperbolic_thesis_true`, `hyperbolic_rules_out_nothing`: on such a standard the thesis is true
+  in every situation of every frame and rules out no way things could be. (`Models` adds
+  `hyperbolic_ignores_error`: it gives the same verdict to someone who cannot be wrong and to
+  someone who believes a contradiction.)
 * `infallible_report_not_known`: on the infallibility reading, believing p and believing "I
   believe p" does not give certainty that one believes p. So `retreat_known` needs the
   hallucination reading.
@@ -117,6 +121,19 @@ theorem hyperbolic_escape :
     Believes (F := unitFrame) (CannotKnowAnything hyperbolicCert) () ∧
       CannotKnowAnything (F := unitFrame) hyperbolicCert () :=
   ⟨trivial, fun _ _ _ hk => hk.2.2⟩
+
+/-- **On a hyperbolic standard, "nothing can be known for certain" is true in every situation of
+every frame**, whatever the person believes and whatever the world is like. -/
+theorem hyperbolic_thesis_true (F : Frame) (P : F.Sit → Prop) (w : F.Sit) :
+    CannotKnow (F := F) hyperbolicCert P w :=
+  fun _ _ _ hk => hk.2.2
+
+/-- **On a hyperbolic standard, the thesis rules out no way things could be.** Every claim that is
+true in some situation is true there together with the thesis. -/
+theorem hyperbolic_rules_out_nothing {F : Frame} (P : F.Sit → Prop) (φ : Claim F)
+    (h : ∃ w, φ w) : ∃ w, φ w ∧ CannotKnow (F := F) hyperbolicCert P w :=
+  let ⟨w, hw⟩ := h
+  ⟨w, hw, hyperbolic_thesis_true F P w⟩
 
 /-! ## Reports of belief on the infallibility reading -/
 

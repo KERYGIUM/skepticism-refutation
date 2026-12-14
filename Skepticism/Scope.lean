@@ -24,6 +24,10 @@ three lines.
 * `cannotKnow_not_touched_of_true`: in particular it never reaches the root thesis itself.
 * `restricted_thesis_true_internal`, `restricted_thesis_true_infallible`: on both readings,
   "nothing one could be hallucinating about is known for certain" is true in every situation.
+* `knowsNothing_iff_all_touched`, `cannotKnow_iff_all_touched`: "I know nothing for certain" is
+  true of a person exactly when every claim they believe is one they could be hallucinating
+  about; so such a person holds no true belief about their own mind and no necessary truth
+  (`knowsNothing_no_true_inner_belief`, `knowsNothing_no_necessary_belief`).
 * `barrier`: from true premises about one's own mind, no valid argument reaches a claim one
   could be hallucinating about.
 * `uncertainty_inherits`, `classification_arguments`: every valid argument for a claim one could
@@ -90,6 +94,41 @@ theorem restricted_thesis_known {w : F.Sit}
     Knows internalCert (KnowsNothingTouched internalCert) w :=
   ⟨restricted_thesis_true_internal w, hb,
     internalCert_countsNecessary _ restricted_thesis_true_internal w⟩
+
+/-! ## What it takes for "I know nothing for certain" to be true of a person -/
+
+/-- **"I know nothing for certain" is true of a person exactly when every claim they believe is
+one they could be hallucinating about** (hallucination reading). -/
+theorem knowsNothing_iff_all_touched {w : F.Sit} :
+    KnowsNothing (internalCert (F := F)) w ↔ ∀ φ, Believes φ w → Touched φ w := by
+  constructor
+  · intro h φ hb
+    apply Classical.byContradiction
+    intro hnt
+    have hc : internalCert φ w := internalCert_iff_not_touched.mpr hnt
+    exact h φ ⟨internalCert_true hc, hb, hc⟩
+  · intro h φ hk
+    exact touched_not_known_internal (h φ hk.2.1) hk
+
+/-- **"Nothing can be known for certain" is true exactly when, in every situation counted as
+possible, every claim the person believes is one they could be hallucinating about.** -/
+theorem cannotKnow_iff_all_touched {P : F.Sit → Prop} {w : F.Sit} :
+    CannotKnow (internalCert (F := F)) P w ↔ ∀ u, P u → ∀ φ, Believes φ u → Touched φ u :=
+  ⟨fun h u hu => knowsNothing_iff_all_touched.mp (h u hu),
+    fun h u hu => knowsNothing_iff_all_touched.mpr (h u hu)⟩
+
+/-- A person of whom "I know nothing for certain" is true holds no true belief about their own
+mind. -/
+theorem knowsNothing_no_true_inner_belief {w : F.Sit}
+    (h : KnowsNothing (internalCert (F := F)) w) {ψ : Claim F} (hψ : Internal ψ) (ht : ψ w) :
+    ¬ Believes ψ w :=
+  fun hb => not_touched_of_internal hψ ht (knowsNothing_iff_all_touched.mp h ψ hb)
+
+/-- A person of whom "I know nothing for certain" is true holds no necessary truth. -/
+theorem knowsNothing_no_necessary_belief {w : F.Sit}
+    (h : KnowsNothing (internalCert (F := F)) w) {φ : Claim F} (hφ : Necessary φ) :
+    ¬ Believes φ w :=
+  fun hb => not_touched_of_necessary hφ w (knowsNothing_iff_all_touched.mp h φ hb)
 
 /-! ## The barrier: from one's own mind to the world -/
 

@@ -26,6 +26,7 @@ Each line is the definition the theorems use, in plain words. The Lean name is i
 - A claim is identified with the situations in which it is true. [`Claim`]
 - The person believes a claim in a situation if the mental state the person is in there includes believing it. [`Believes`]
 - The person has a belief: there is at least one claim the person believes. [`HasBelief`]
+- The person has no beliefs: there is no claim the person believes. [`NoBeliefs`]
 - A claim is necessary if it is true in every possible situation. [`Necessary`]
 - An argument is valid if no possible situation makes all of its premises true and its conclusion false. [`Valid`]
 
@@ -60,6 +61,13 @@ These are the readings a person might mean:
 - I know nothing for certain: here and now the person knows no claim with certainty. [`KnowsNothing`]
 - Nothing one could be hallucinating about is known: the person knows with certainty no claim they could be hallucinating about. [`KnowsNothingTouched`]
 
+**Softer ways of speaking (hedges) about a claim X.** "I believe X" is [`Believes`] and "I am
+unsure whether X" is [`Suspends`]; the others are:
+
+- 'It appears to me that X': the mental state the person is in presents X as being so. [`AppearsTo`]
+- 'For all I can tell, X might be true': some situation indistinguishable from the inside makes X true. [`MightBe`]
+- 'Given my evidence, X is doubtful': the person's credence in X, which is fixed by their mental state, is low. [`DoubtfulGivenEvidence`]
+
 **Two properties a thesis can have.**
 
 - A thesis includes itself if, when true, it rules out that it is itself known with certainty. [`SelfIncludingAt`]
@@ -92,6 +100,10 @@ itself, is believed and is true [`no_fourth_bin`].
    [`believing_cannotKnow_false`].
 5. **The retreat sentence "Nothing can be known for certain, and that is my belief" can never be
    true** [`retreat_sentence_inconsistent`].
+6. **It is enough that believing it is possible.** If the person could believe the thesis in even
+   one situation, the thesis is false in every situation, including those where they do not
+   believe it [`cannotKnow_false_if_believable`]. So the thesis can be true of a person only if
+   that person could not possibly believe it [`cannotKnow_true_only_if_unbelievable`].
 
 The theorem holds on the hallucination reading [`believing_cannotKnow_false_internal`], on the
 infallibility reading [`believing_cannotKnow_false_infallible`], on the probability reading with
@@ -118,6 +130,29 @@ own mind [`knowsNothing_internal`], and a true claim about one's own mind is cer
 [`internal_certain`].
 
 ## 4. The retreat itself
+
+**Softer ways of speaking.** Whatever a claim X is about, each of "I believe X", "I am unsure
+whether X", "it appears to me that X", "for all I can tell, X might be true" and "given my evidence,
+X is doubtful" is a claim about the speaker's own mind; nothing is assumed about X
+[`hedges_internal_for_every_claim`]. On the hallucination reading, each, held and true, is known
+for certain [`unsure_known`, `appears_known`, `mightBe_known`, `doubtful_known`, `retreat_known`].
+The certainty comes from the hedge, not from X: someone who could be hallucinating about whether
+tigers are orange still knows for certain that it appears to him that they are, that he is unsure
+whether they are, that for all he can tell they might be, and that given his evidence it is
+doubtful [`tiger_contrast`]. A hedge is harmless on its own; it is a problem only for "nothing can
+be known for certain", which it makes false when held truly [`true_belief_about_self_refutes`,
+`unsure_refutes`, `appears_refutes`, `mightBe_refutes`, `doubtful_refutes`]. "I doubt X" is
+covered when it means "I am unsure whether X" or "given my evidence, X is doubtful"; read as "X is
+objectively unlikely", it is a claim about the world [`Suspends`, `DoubtfulGivenEvidence`].
+
+**What it takes for "I know nothing for certain" to be true of a person.** On the hallucination
+reading, it is true of a person exactly when every single thing they believe is something they
+could be hallucinating about [`knowsNothing_iff_all_touched`]; for "nothing can be known for
+certain", the same must hold in every situation counted as possible [`cannotKnow_iff_all_touched`].
+So such a person holds no true belief about their own mind and no necessary truth
+[`knowsNothing_no_true_inner_belief`, `knowsNothing_no_necessary_belief`]. They can still believe
+things about the world: someone who believes "there is a chair here" and nothing else is such a
+person [`worldOnly_knowsNothing`].
 
 **"It's just my belief" is a claim about one's own mind, and those are the claims the person's own
 standard certifies.** On the hallucination reading, whoever believes a true claim about their
@@ -165,10 +200,15 @@ survives and the theorem that states what it costs.
 
 **A standard on which not even necessary truths are certain.** Then a person can believe
 "nothing can be known for certain" and be right [`hyperbolic_escape`, `hyperbolic_not_countsNecessary`].
-The cost: the hallucination premise cannot be the reason for such doubt. It never reaches a
-necessary truth [`not_touched_of_necessary`], a true claim about one's own mind
+The costs. First, the hallucination premise cannot be the reason for such doubt: it never reaches
+a necessary truth [`not_touched_of_necessary`], a true claim about one's own mind
 [`not_touched_of_internal`], or the thesis itself if it is true
-[`cannotKnow_not_touched_of_true`].
+[`cannotKnow_not_touched_of_true`]. Second, the thesis becomes true of every person in every
+situation, whatever they believe and whatever the world is like [`hyperbolic_thesis_true`], so it
+rules out no way things could be [`hyperbolic_rules_out_nothing`]. Third, it gives the same verdict,
+"knows nothing", to a person who believes only what cannot possibly be false and to a person who
+believes something that cannot possibly be true [`hyperbolic_ignores_error`]. On that standard,
+the thesis no longer tells apart someone who is right from someone who is wrong.
 
 **"I know nothing for certain" on the infallibility reading.** A person can believe it and be
 right [`infallible_escape`]. In the example the person does not believe they have a belief
@@ -225,7 +265,9 @@ A Pyrrhonist suspends judgement on everything his mind leaves open, including th
   [`urbane_not_knowsNothing`], suspends on how the world is [`urbane_suspends_world`], and
   suspends on the thesis [`urbane_suspends_thesis`].
 - A Pyrrhonist with no beliefs at all is consistent [`rustic_pyrrhonian`]; for him the thesis is
-  true [`rustic_cannotKnow`] and he does not believe it [`rustic_suspends_thesis`].
+  true [`rustic_cannotKnow`] and he does not believe it [`rustic_suspends_thesis`]. He cannot
+  even believe that he has no beliefs: believing "I have no beliefs" makes it false
+  [`believing_noBeliefs_false`, `noBeliefs_not_believed`, `rustic_noBeliefs`].
 - **The cost:** the Pyrrhonian stance forbids believing any claim one's mind leaves open
   [`pyrrhonist_no_open_belief`].
 - **The mixed stance is a contradiction:** suspending on everything one's mind leaves open while
@@ -261,7 +303,10 @@ wrong" to rule out "you are right".
   `retreat_sentence_halves_consistent`, `mixed_stance_parts_consistent`].
 - No `sorry` and no axiom of the project's own: the build checks every theorem against Lean's
   three standard axioms (`Skepticism/Axioms.lean`), and `docs/axiom-audit.txt` lists what each
-  one uses. Every theorem named in sections 3 and 4 uses none of them, with four exceptions:
-  `classification`, `attitude_independent` and `accepting_the_theorem_false_belief` use classical
-  logic, and `believing_cannotKnow_false_prob` uses the principle that claims true in the same
-  situations are the same claim [`docs/axiom-audit.txt`].
+  one uses. The central theorems use none of them: `master`, `believing_cannotKnow_false`,
+  `retreat_sentence_inconsistent`, `cannotKnow_false_if_believable`,
+  `believing_knowsNothing_false`, `retreat_known`, `second_retreat_collapses`, `cogito_internal`,
+  `cogito_infallible`, `believing_noBeliefs_false`, `true_belief_about_self_refutes` and the
+  hedge theorems `unsure_known`, `appears_known`, `mightBe_known`, `doubtful_known`. Others use
+  classical logic, or the principle that claims true in the same situations are the same claim;
+  the audit lists exactly which [`docs/axiom-audit.txt`].

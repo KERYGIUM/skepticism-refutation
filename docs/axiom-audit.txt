@@ -24,6 +24,8 @@
 'Skepticism.believing_cannotKnow_false_internal' does not depend on any axioms
 'Skepticism.believing_cannotKnow_false_infallible' does not depend on any axioms
 'Skepticism.cannotKnow_belief_implies_negation' does not depend on any axioms
+'Skepticism.cannotKnow_false_if_believable' does not depend on any axioms
+'Skepticism.cannotKnow_true_only_if_unbelievable' does not depend on any axioms
 'Skepticism.knows_and' does not depend on any axioms
 'Skepticism.countsNecessaryCertain_and' does not depend on any axioms
 'Skepticism.knowsNothing_selfIncluding' does not depend on any axioms
@@ -44,6 +46,8 @@
 'Skepticism.retreat_gives_cogito' does not depend on any axioms
 'Skepticism.retreat_conditional_necessary' does not depend on any axioms
 'Skepticism.retreat_refutes_infallible' does not depend on any axioms
+'Skepticism.believing_noBeliefs_false' does not depend on any axioms
+'Skepticism.noBeliefs_not_believed' does not depend on any axioms
 'Skepticism.internal_true_believed_known' does not depend on any axioms
 'Skepticism.retreat_known' does not depend on any axioms
 'Skepticism.retreat_refutes' does not depend on any axioms
@@ -60,6 +64,10 @@
 'Skepticism.restricted_thesis_true_internal' does not depend on any axioms
 'Skepticism.restricted_thesis_true_infallible' does not depend on any axioms
 'Skepticism.restricted_thesis_known' does not depend on any axioms
+'Skepticism.knowsNothing_iff_all_touched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Skepticism.cannotKnow_iff_all_touched' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Skepticism.knowsNothing_no_true_inner_belief' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Skepticism.knowsNothing_no_necessary_belief' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Skepticism.certain_of_valid' does not depend on any axioms
 'Skepticism.barrier' does not depend on any axioms
 'Skepticism.uncertainty_inherits' depends on axioms: [propext, Classical.choice, Quot.sound]
@@ -91,6 +99,8 @@
 'Skepticism.nonPreserving_escape' does not depend on any axioms
 'Skepticism.hyperbolic_not_countsNecessary' does not depend on any axioms
 'Skepticism.hyperbolic_escape' does not depend on any axioms
+'Skepticism.hyperbolic_thesis_true' does not depend on any axioms
+'Skepticism.hyperbolic_rules_out_nothing' does not depend on any axioms
 'Skepticism.report_believes_top_iff' does not depend on any axioms
 'Skepticism.infallible_report_not_known' does not depend on any axioms
 'Skepticism.necessary_eq_top' depends on axioms: [propext, Quot.sound]
@@ -121,6 +131,26 @@
 'Skepticism.rustic_pyrrhonian' does not depend on any axioms
 'Skepticism.rustic_cannotKnow' does not depend on any axioms
 'Skepticism.rustic_suspends_thesis' does not depend on any axioms
+'Skepticism.ofMind_internal' does not depend on any axioms
+'Skepticism.suspends_internal' does not depend on any axioms
+'Skepticism.appearsTo_internal' does not depend on any axioms
+'Skepticism.mightBe_internal' does not depend on any axioms
+'Skepticism.doubtful_internal' does not depend on any axioms
+'Skepticism.hedges_internal_for_every_claim' does not depend on any axioms
+'Skepticism.unsure_known' does not depend on any axioms
+'Skepticism.appears_known' does not depend on any axioms
+'Skepticism.mightBe_known' does not depend on any axioms
+'Skepticism.doubtful_known' does not depend on any axioms
+'Skepticism.true_belief_about_self_refutes' does not depend on any axioms
+'Skepticism.unsure_refutes' does not depend on any axioms
+'Skepticism.appears_refutes' does not depend on any axioms
+'Skepticism.mightBe_refutes' does not depend on any axioms
+'Skepticism.doubtful_refutes' does not depend on any axioms
+'Skepticism.tiger_believes_necessary' does not depend on any axioms
+'Skepticism.tiger_unsure' does not depend on any axioms
+'Skepticism.tiger_mightBe' does not depend on any axioms
+'Skepticism.tiger_doubtful' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Skepticism.tiger_contrast' depends on axioms: [propext, Classical.choice, Quot.sound]
 'Skepticism.undermining_self_defeat' does not depend on any axioms
 'Skepticism.norm_self_defeat' does not depend on any axioms
 'Skepticism.knowsNothing_undermines_knowledge' does not depend on any axioms
@@ -169,3 +199,10 @@
 'Skepticism.pyrrhonist_no_open_belief_hypotheses_consistent' depends on axioms: [propext]
 'Skepticism.mixed_stance_parts_consistent' depends on axioms: [propext]
 'Skepticism.undermining_hypotheses_consistent' does not depend on any axioms
+'Skepticism.rustic_noBeliefs' does not depend on any axioms
+'Skepticism.noBeliefs_hypotheses_consistent' does not depend on any axioms
+'Skepticism.cannotKnow_false_if_believable_hypotheses_consistent' does not depend on any axioms
+'Skepticism.cannotKnow_true_only_if_unbelievable_hypotheses_consistent' does not depend on any axioms
+'Skepticism.knowsNothing_corollaries_hypotheses_consistent' does not depend on any axioms
+'Skepticism.worldOnly_knowsNothing' depends on axioms: [propext, Classical.choice, Quot.sound]
+'Skepticism.hyperbolic_ignores_error' does not depend on any axioms

@@ -50,74 +50,122 @@ theorem behind each headline is named in brackets; open questions not yet proved
    [`cannotKnow_necessary_of_true`]. If it were true, it would be true no matter what, so its
    holder could not be wrong about it. Then whoever believes it would know it for certain, which
    is exactly what N says cannot happen [`believing_cannotKnow_false`].
-2. **"N, and that's just my belief" can never be true.** Calling N a belief instead of knowledge
+2. **N can be true of a person only if that person could not possibly believe it.** If believing
+   N is possible for the person in even one situation, N is false in every situation, including
+   those in which they do not believe it [`cannotKnow_false_if_believable`,
+   `cannotKnow_true_only_if_unbelievable`].
+3. **"N, and that's just my belief" can never be true.** Calling N a belief instead of knowledge
    changes nothing: the trouble is not a claim to know, but that a true belief in N would
    automatically be certain knowledge. This holds whether "certain" means "no hallucination could
    make it false", "I could not be wrong about it" or "100% probability"
    [`retreat_sentence_inconsistent`, `believing_cannotKnow_false_internal`,
    `believing_cannotKnow_false_infallible`, `believing_cannotKnow_false_prob`].
-3. **Nobody can know N for certain** [`not_knows_cannotKnow`].
-4. **Said sincerely, M is itself something known for certain**, when "certain" means "no
+4. **Nobody can know N for certain** [`not_knows_cannotKnow`].
+5. **Said sincerely, M is itself something known for certain**, when "certain" means "no
    hallucination could make it false". Hallucination opens a gap between the mind and the world,
    and M is about the mind. So whoever believes N, and believes M, knows M for certain, and N is
    false [`retreat_known`, `retreat_refutes`, `knowsNothing_of_cannotKnow`].
-5. **Retreating a second time collapses.** On the same reading, "I believe that I believe it, but
+6. **Retreating a second time collapses.** On the same reading, "I believe that I believe it, but
    I'm not certain that I believe it" implies "I don't believe it" [`second_retreat_collapses`].
-6. **Someone whose confidence follows the rules of probability cannot be "85% sure" of N.**
+7. **Someone whose confidence follows the rules of probability cannot be "85% sure" of N.**
    Because N is all-or-nothing, that confidence must be 100% or 0% [`thesis_credence_extreme`].
+
+### Softer ways of speaking
+
+The hedges are: "I believe X", "I am unsure whether X", "It appears to me that X", "For all I can
+tell, X might be true", and "Given my evidence, X is doubtful". "I doubt X" is covered when it
+means "I am unsure whether X" or "given my evidence, X is doubtful"; read as "X is objectively
+unlikely", it is a claim about the world, not a hedge [`Suspends`, `DoubtfulGivenEvidence`].
+
+8. **Whatever X is about, every hedge on X is a claim about the speaker's own mind.** X may be
+   about tigers, determinism or anything else: the theorem assumes nothing about X
+   [`hedges_internal_for_every_claim`].
+9. **Held and true, every hedge is known for certain** (when "certain" means "no hallucination
+   could make it false") [`unsure_known`, `appears_known`, `mightBe_known`, `doubtful_known`,
+   `retreat_known`].
+10. **The certainty comes from the hedge, not from X.** In the tigers example, the person could be
+    hallucinating about whether tigers are orange; yet he knows for certain that it appears to him
+    that they are, that he is unsure whether they are, that for all he can tell they might be,
+    and that given his evidence it is doubtful [`tiger_contrast`].
+11. **A hedge is a problem only for N.** "It appears to me that tigers are orange" is harmless on
+    its own. But held truly, it is something known for certain, so N is false
+    [`true_belief_about_self_refutes`, `appears_refutes`, `unsure_refutes`, `mightBe_refutes`,
+    `doubtful_refutes`]. No retreat to a softer way of speaking gets below certainty.
+
+### What it takes for N to be true of someone
+
+12. **"I know nothing for certain" is true of a person exactly when every single thing they
+    believe is something they could be hallucinating about** [`knowsNothing_iff_all_touched`]. For
+    N, the same must hold in every situation counted as possible [`cannotKnow_iff_all_touched`].
+13. **So such a person holds no true belief about their own mind, no true hedge, and no logical
+    truth** [`knowsNothing_no_true_inner_belief`, `knowsNothing_no_necessary_belief`]. Not even "I
+    have a belief" [`cogito_refutes_internal`]. They can still believe things about the world: a
+    person who believes "there is a chair here" and nothing else is such a person
+    [`worldOnly_knowsNothing`].
 
 ### "I could be hallucinating"
 
-7. **"I could be hallucinating" can only make claims about the outside world uncertain.** It never
-   reaches logic or arithmetic, claims about one's own mind, or N itself
-   [`not_touched_of_necessary`, `not_touched_of_internal`, `cannotKnow_not_touched_of_true`].
-8. **The narrower claim "nothing about the outside world can be known for certain" survives.** It
-   is true by its holder's own definitions, it does not apply to itself, and it allows beliefs
-   about the world, only not certain knowledge of them [`restricted_thesis_true_internal`,
-   `restricted_thesis_known`, `restricted_position_consistent`].
-9. **It holds for everyone alike.** Every valid argument anyone gives for a claim they could be
-   hallucinating about has a premise they could be hallucinating about [`uncertainty_inherits`].
-   Put the other way round: nothing one could be hallucinating about follows from premises one
-   could not be hallucinating about [`barrier`].
+14. **"I could be hallucinating" can only make claims about the outside world uncertain.** It never
+    reaches logic or arithmetic, claims about one's own mind, or N itself
+    [`not_touched_of_necessary`, `not_touched_of_internal`, `cannotKnow_not_touched_of_true`].
+15. **The narrower claim "nothing about the outside world can be known for certain" survives.** It
+    is true by its holder's own definitions, it does not apply to itself, and it allows beliefs
+    about the world, only not certain knowledge of them [`restricted_thesis_true_internal`,
+    `restricted_thesis_known`, `restricted_position_consistent`].
+16. **It holds for everyone alike.** Every valid argument anyone gives for a claim they could be
+    hallucinating about has a premise they could be hallucinating about [`uncertainty_inherits`].
+    Put the other way round: nothing one could be hallucinating about follows from premises one
+    could not be hallucinating about [`barrier`].
 
 ### Pyrrhonism: suspending judgement
 
-10. **A Pyrrhonist stays consistent only by believing nothing that his own inner state leaves
+17. **A Pyrrhonist stays consistent only by believing nothing that his own inner state leaves
     open: nothing about the outside world** [`pyrrhonist_no_open_belief`].
     - He may not believe, for example, "Determinism is true", "You are wrong about X", "There is a
       chair here" or "AI could predict anything", as long as these are things he cannot settle
       from the inside, which is what the hallucination premise says [`pyrrhonist_no_open_belief`].
     - He may believe claims about his own mind, for example "It appears to me that there is a
       chair" or "I am not taking a position on determinism": such claims are never left open by
-      his inner state [`internal_not_open`, `believes_internal`].
+      his inner state [`internal_not_open`, `believes_internal`]. Each such claim, held truly, is
+      known for certain (headlines 8 to 11).
     - If he believes N, headline 1 applies to him like anyone else [`believing_cannotKnow_false`].
-11. **Holding back from a claim when challenged, while believing it at the same moment, is a
+    - If he has no beliefs at all, he cannot even believe that he has none: believing "I have no
+      beliefs" makes it false [`believing_noBeliefs_false`, `noBeliefs_not_believed`,
+      `rustic_noBeliefs`].
+18. **Holding back from a claim when challenged, while believing it at the same moment, is a
     contradiction** [`mixed_stance_inconsistent`].
-12. **A Pyrrhonist with no beliefs at all is consistent, and so is one who believes only how
+19. **A Pyrrhonist with no beliefs at all is consistent, and so is one who believes only how
     things appear to him** [`rustic_pyrrhonian`, `urbane_pyrrhonian`].
 
 ### Appearing versus believing
 
-13. **"It appears to me that X" is a different claim from "X".** The first is about one's own
+20. **"It appears to me that X" is a different claim from "X".** The first is about one's own
     mind; the second is about the world. A person can know for certain how things appear while
     holding no view on how they are [`urbane_knows_appearance`, `urbane_suspends_world`].
-14. **Only believing X makes a person answerable for X.** Someone who says "it appears to me that
+21. **Only believing X makes a person answerable for X.** Someone who says "it appears to me that
     N" without believing N is not caught by headline 1, because he does not believe N
     [`urbane_suspends_thesis`].
-15. **The appearance report does not rescue N either.** It is about the mind, so if it is true and
+22. **The appearance report does not rescue N either.** It is a hedge, so if it is true and
     believed, it is known for certain, and N is false of that person
-    [`urbane_not_knowsNothing`, `urbane_cannotKnow_false`]. A Pyrrhonist does not mind, because he never asserted N.
-16. **That "it appears" can differ from "I believe" is assumed for the Pyrrhonist, not proved.**
+    [`appears_refutes`, `urbane_not_knowsNothing`, `urbane_cannotKnow_false`]. A Pyrrhonist does
+    not mind, because he never asserted N.
+23. **That "it appears" can differ from "I believe" is assumed for the Pyrrhonist, not proved.**
     The project shows the assumption is consistent [`urbane_pyrrhonian`]. If someone's "it
-    appears" is belief under another name, headlines 1 and 2 apply to him in full
+    appears" is belief under another name, headlines 1 and 3 apply to him in full
     [`believing_cannotKnow_false`].
 
 ### What all of this depends on
 
-17. **The holder's own definition: believing something true, with certainty, is knowing it.**
+24. **The holder's own definition: believing something true, with certainty, is knowing it.**
     Adding further conditions to knowing changes the results only if the added condition can fail
-    even for logic and arithmetic [`knows_and`, `countsNecessaryCertain_and`,
-    `hyperbolic_escape`].
+    even for logic and arithmetic [`knows_and`, `countsNecessaryCertain_and`].
+25. **If "certain" is set so high that not even logic meets it, N survives, at a price.** N is then
+    true of every person in every situation, whatever they believe and whatever the world is like
+    [`hyperbolic_thesis_true`]. It rules out no way things could be [`hyperbolic_rules_out_nothing`].
+    And it gives the same verdict, "knows nothing", to a person who believes only what cannot
+    possibly be false and to a person who believes something that cannot possibly be true
+    [`hyperbolic_ignores_error`]. On that standard, N no longer tells apart someone who is right
+    from someone who is wrong.
 
 ## 1. The ladder of strength used
 
@@ -143,7 +191,7 @@ theorem behind each headline is named in brackets; open questions not yet proved
 | Same, infallibility reading | Survives being believed. Falls for anyone who believes they have a belief, which a sincere "that is my belief" gives with one modus ponens. | 2 (given that inference) | `infallible_escape`; `cogito_refutes_infallible`, `retreat_refutes_infallible` |
 | Same, with a non-transitive "indistinguishable" (anti-luminosity) | Survives being believed. Falls for anyone who believes they have a belief. | 2 (given that belief) | `nonEquivalence_escape`; `cogito_refutes_relational` |
 | **Iterated retreat**: "I'm not certain even that I believe it" | Hallucination reading: "I believe that I believe it" and "I'm not certain I believe it" together imply "I don't believe it". Infallibility reading: survives. | 1 / survives | `second_retreat_collapses`, `retreat_known`; `infallible_report_not_known` |
-| **Hyperbolic standard**: not even necessary truths are certain | Survives. Cost: the hallucination premise cannot be its ground. | 4 | `hyperbolic_escape`; `not_touched_of_necessary`, `cannotKnow_not_touched_of_true` |
+| **Hyperbolic standard**: not even necessary truths are certain | Survives. Costs: the hallucination premise cannot be its ground; N then holds of everyone always, rules out nothing, and gives the same verdict to someone who cannot be wrong as to someone who believes an impossibility. | 4 | `hyperbolic_escape`; `not_touched_of_necessary`, `hyperbolic_thesis_true`, `hyperbolic_rules_out_nothing`, `hyperbolic_ignores_error` |
 | **Restricted thesis**: "nothing I could be hallucinating about can be known for certain" | Survives; it is true by definition. Costs are proved (§3). | 4 | `restricted_thesis_true_internal`, `restricted_thesis_true_infallible`, `restricted_position_consistent` |
 | **Pyrrhonism**: suspend judgement on everything one's mind leaves open | Survives; it does not hold the thesis. Cost: it may not believe any claim about the world that its mind leaves open. | 3 | `urbane_pyrrhonian`, `rustic_pyrrhonian`, `pyrrhonist_no_open_belief` |
 | **The mixed stance**: Pyrrhonist when challenged, believer otherwise | Contradiction. | 1 | `mixed_stance_inconsistent` |
@@ -164,7 +212,8 @@ theorem behind each headline is named in brackets; open questions not yet proved
 | **"It's the same for everyone"** | True of the restricted thesis for every person, by definition (`restricted_thesis_true_internal`, stated for an arbitrary frame and person). It gives the skeptic no advantage: the same theorems apply to the opponent. The root thesis is false whenever believed, by anyone (`believing_cannotKnow_false`). |
 | **Probabilistic reasoning instead of deduction** | Root thesis: falls (`believing_cannotKnow_false_prob`, `thesis_credence_extreme`). Restricted thesis: survives, since probability needs no contingent certainty (`lewis_strong_fails`, `count_half`). |
 | **Suspend judgement instead of believing (Pyrrhonism)** | Survives (`urbane_pyrrhonian`, `rustic_pyrrhonian`). It forfeits belief in every claim one's mind leaves open (`pyrrhonist_no_open_belief`), so it cannot be combined with believing determinism (`mixed_stance_inconsistent'`). |
-| **Raise the standard so that even logic is uncertain** | Survives (`hyperbolic_escape`). It cannot then appeal to hallucination as its ground (`not_touched_of_necessary`). |
+| **Raise the standard so that even logic is uncertain** | Survives (`hyperbolic_escape`). It cannot then appeal to hallucination as its ground (`not_touched_of_necessary`). N becomes true of everyone in every situation (`hyperbolic_thesis_true`), rules out nothing (`hyperbolic_rules_out_nothing`), and no longer tells apart someone who cannot be wrong from someone who believes an impossibility (`hyperbolic_ignores_error`). |
+| **Retreat to a softer way of speaking** ("I'm unsure whether X", "it appears to me that X", "for all I can tell, X might be") | Whatever X is about, each hedge is a claim about oneself (`hedges_internal_for_every_claim`). Held truly, it is known for certain (`unsure_known`, `appears_known`, `mightBe_known`, `doubtful_known`), even when X is not (`tiger_contrast`), so N is false (`true_belief_about_self_refutes`). |
 | **Indistinguishability is not transitive (anti-luminosity)** | Saves only the first-person form, and only for someone who does not believe they have a belief (`nonEquivalence_escape`, `three_no_cogito`, `cogito_refutes_relational`). The root thesis still falls (`believing_cannotKnow_false_rel`). |
 | **Simply accept the conclusion** | Classically: contradictory beliefs (`accepting_the_theorem`). In LP: denial stops excluding (`lp_denial_compatible`). |
 | **Hold oneself to believing only what is certain** | Then one cannot believe "I know nothing for certain" at all (`knowledge_norm_excludes_thesis`). |
@@ -216,6 +265,7 @@ was written and then removed as out of scope; it is preserved in commit `4a28742
 | `Skepticism/Necessity.lean` | Counterexamples: infallibility, belief-changing relation, hyperbolic standard, reports. |
 | `Skepticism/Probability.lean` | Credence readings, Lewis's dictum, extreme credence in the thesis. |
 | `Skepticism/Pyrrhonism.lean` | Suspension, the urbane and rustic Pyrrhonist, the mixed stance. |
+| `Skepticism/Hedges.lean` | Softer ways of speaking: every hedge, on every claim, is about oneself; the tigers example. |
 | `Skepticism/Undermining.lean` | Undermining theses (determinism, evolution) and their bridge premise. |
 | `Skepticism/Paraconsistent.lean` | The LP escape. |
 | `Skepticism/Models.lean` | Non-vacuity: a model for the hypotheses of every main theorem. |

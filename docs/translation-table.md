@@ -33,6 +33,7 @@ and in `docs/summary.md`; `scripts/check-english.sh` checks this.
 | `CannotKnow C P` | `fun _ => ∀ u, P u → ∀ φ, ¬ Knows C φ u` (`CannotKnowAnything C`: `P` = every situation) | Nothing can be known for certain: in no possible situation does the person know any claim with certainty. |
 | `KnowsNothing C` | `fun w => ∀ φ, ¬ Knows C φ w` | I know nothing for certain: here and now the person knows no claim with certainty. |
 | `HasBelief` | `fun w => ∃ φ, Believes φ w` | The person has a belief: there is at least one claim the person believes. |
+| `NoBeliefs` | `fun w => ¬ HasBelief w` | The person has no beliefs: there is no claim the person believes. |
 | `KnowsNothingTouched C` | `fun w => ∀ φ, Touched φ w → ¬ Knows C φ w` | Nothing one could be hallucinating about is known: the person knows with certainty no claim they could be hallucinating about. |
 
 ## Properties of theses (`Skepticism/Core.lean`)
@@ -58,6 +59,9 @@ and in `docs/summary.md`; `scripts/check-english.sh` checks this.
 | `PyrrhonianAt w` (`Pyrrhonism`) | `∀ φ, Open φ w → Suspends φ w` | A person takes the Pyrrhonian stance if they suspend judgement on every claim their mind leaves open. |
 | `Undermines T S` (`Undermining`) | `∀ w, T w → ∀ φ, ¬ S φ w` | A thesis undermines a status if, wherever it is true, no belief has that status. |
 | `FollowsNorm S w` (`Undermining`) | `∀ φ, Believes φ w → S φ w` | A person follows the norm of a status if every belief they hold has that status. |
+| `AppearsTo A X` (`Hedges`) | `fun w => A (F.mind w) X` | 'It appears to me that X': the mental state the person is in presents X as being so. |
+| `MightBe X` (`Hedges`) | `fun w => ∃ v, SameMind w v ∧ X v` | 'For all I can tell, X might be true': some situation indistinguishable from the inside makes X true. |
+| `DoubtfulGivenEvidence cr low X` (`Hedges`) | `fun w => low (cr (F.mind w) X)` | 'Given my evidence, X is doubtful': the person's credence in X, which is fixed by their mental state, is low. |
 | `fallibleCert` (`Models`) | `fun _ _ => True` | On the fallibilist standard, every claim is certain enough: knowledge is simply true belief. |
 | `LP.Accepted` (`Paraconsistent`) | `trueOnly ↦ True`, `both ↦ True`, `falseOnly ↦ False` | In LP, a claim is accepted if its value is true only or both. |
 
@@ -72,6 +76,9 @@ and in `docs/summary.md`; `scripts/check-english.sh` checks this.
 | `retreat_sentence_inconsistent` | `CountsNecessaryCertain C → P w → ¬ (CannotKnow C P w ∧ Believes (CannotKnow C P) w)` | "Nothing can be known for certain, and that is my belief" can never be true. |
 | `believing_cannotKnow_false_internal`, `_infallible`, `_prob`, `_rel` | the same, for `internalCert`, `infallibleCert`, `probCert` (normalized), `relCert R` (any `R`) | The same on the hallucination, infallibility and probability readings and on every indistinguishability relation. |
 | `knows_and`, `countsNecessaryCertain_and` | `Knows (C ∧ X) φ w ↔ Knows C φ w ∧ X φ w`; `CountsNecessaryCertain C → (∀ φ, Necessary φ → ∀ w, X φ w) → CountsNecessaryCertain (C ∧ X)` | A further condition on knowledge folds into the standard; the main result holds whenever necessary truths meet it. |
+| `cannotKnow_false_if_believable` | `CountsNecessaryCertain C → (∃ u, P u ∧ Believes (CannotKnow C P) u) → ∀ w, ¬ CannotKnow C P w` | If the person could believe "nothing can be known for certain" in even one situation, it is false in every situation. |
+| `cannotKnow_true_only_if_unbelievable` | `CountsNecessaryCertain C → CannotKnow C P w → ∀ u, P u → ¬ Believes (CannotKnow C P) u` | "Nothing can be known for certain" can be true of a person only if that person could not possibly believe it. |
+| `believing_noBeliefs_false`, `noBeliefs_not_believed` | `Believes NoBeliefs w → ¬ NoBeliefs w`; `NoBeliefs w → ¬ Believes NoBeliefs w` | Believing "I have no beliefs" makes it false; whoever truly has none does not believe that. |
 | `not_knows_cannotKnow`, `not_knows_knowsNothing` | `P w → ¬ Knows C (CannotKnow C P) w`; `¬ Knows C (KnowsNothing C) w` | On every standard, nobody knows with certainty that nothing can be known with certainty, or that they know nothing with certainty. |
 | `believing_knowsNothing_false` | `Believes (KnowsNothing internalCert) w → ¬ KnowsNothing internalCert w` | On the hallucination reading, whoever believes "I know nothing for certain" believes something false. |
 | `retreat_sentence_inconsistent_firstPerson` | `¬ (KnowsNothing internalCert w ∧ Believes (KnowsNothing internalCert) w)` | On the hallucination reading, "I know nothing for certain, and that is my belief" can never be true. |
@@ -85,12 +92,21 @@ and in `docs/summary.md`; `scripts/check-english.sh` checks this.
 | `cannotKnow_belief_implies_negation` | `CountsNecessaryCertain C → ∀ w, Believes (CannotKnowAnything C) w → ¬ CannotKnowAnything C w` | Wherever "nothing can be known for certain" is believed, it is false. |
 | `report_excludes_nothing` | `Believes φ w → Touched φ w → ∃ v, Believes φ v ∧ ¬ φ v` | If one could be hallucinating about p, "I believe p" is compatible with "not p". |
 | `attitude_independent` | `(¬ ∃ v, ∀ γ, Γ γ → γ v) → (∀ γ, Γ γ → Believes γ w) → ∃ γ, Γ γ ∧ Believes γ w ∧ ¬ γ w` | Whoever believes every member of a set of claims that cannot all be true believes something false. |
+| `hedges_internal_for_every_claim` | `Internal (Believes X) ∧ Internal (Suspends X) ∧ Internal (AppearsTo A X) ∧ Internal (MightBe X) ∧ Internal (DoubtfulGivenEvidence cr low X)`, for every `X` | Whatever X is about, every hedge on X is a claim about the speaker's own mind. |
+| `unsure_known`, `appears_known`, `mightBe_known`, `doubtful_known` | `H X w → Believes (H X) w → Knows internalCert (H X) w`, for each hedge `H` | Held and true, every hedge is known with certainty (hallucination reading). |
+| `true_belief_about_self_refutes` | `Internal ψ → ψ w → Believes ψ w → ¬ KnowsNothing internalCert w ∧ ∀ P, P w → ¬ CannotKnow internalCert P w` | Whoever holds a true claim about their own mind knows something with certainty, so "nothing can be known for certain" is false. |
+| `tiger_contrast` | in `tigerFrame`: `Touched tigersOrange (true, true)` and each hedge on `tigersOrange` is known with certainty there | The certainty comes from the hedge, not from X: X can stay uncertain while every hedge on it is known for certain. |
+| `knowsNothing_iff_all_touched`, `cannotKnow_iff_all_touched` | `KnowsNothing internalCert w ↔ ∀ φ, Believes φ w → Touched φ w` | "I know nothing for certain" is true of a person exactly when every claim they believe is one they could be hallucinating about. |
+| `knowsNothing_no_true_inner_belief`, `knowsNothing_no_necessary_belief` | `KnowsNothing internalCert w → Internal ψ → ψ w → ¬ Believes ψ w`; `… → Necessary φ → ¬ Believes φ w` | Such a person holds no true belief about their own mind and no necessary truth. |
+| `worldOnly_knowsNothing` | in `worldOnlyFrame`: `HasBelief true ∧ KnowsNothing internalCert true` | A person can have beliefs about the world and still know nothing for certain. |
 | `not_touched_of_necessary`, `not_touched_of_internal` | `Necessary φ → ¬ Touched φ w`; `Internal ψ → ψ w → ¬ Touched ψ w` | The hallucination premise never reaches a necessary truth or a true claim about one's own mind. |
 | `restricted_thesis_true_internal`, `_infallible` | `∀ w, KnowsNothingTouched C w` | Nothing one could be hallucinating about is known with certainty, in every situation, by definition. |
 | `barrier` | `Valid Γ φ → (∀ γ, Γ γ → Internal γ) → (∀ γ, Γ γ → γ w) → ¬ Touched φ w` | From true premises about one's own mind, no valid argument reaches a claim one could be hallucinating about. |
 | `uncertainty_inherits` | `Valid Γ φ → Touched φ w → ∃ γ, Γ γ ∧ Touched γ w` | Every valid argument for a claim one could be hallucinating about has a premise one could be hallucinating about. |
 | `restricted_compatible_with_fallible_knowledge` | a frame where `KnowsNothingTouched internalCert`, `Touched det`, `¬ Knows internalCert det` and `Knows fallibleCert det` all hold | The restricted thesis can be true while the person knows, in the fallibilist sense, the very claim it denies certainty to. |
 | `hyperbolic_escape` | `Believes (CannotKnowAnything hyperbolicCert) () ∧ CannotKnowAnything hyperbolicCert ()` | On a standard by which not even necessary truths are certain, "nothing can be known for certain" can be believed truly. |
+| `hyperbolic_thesis_true`, `hyperbolic_rules_out_nothing` | `CannotKnow hyperbolicCert P w` for every frame and `w`; `(∃ w, φ w) → ∃ w, φ w ∧ CannotKnow hyperbolicCert P w` | On a hyperbolic standard the thesis is true of everyone in every situation and rules out no way things could be. |
+| `hyperbolic_ignores_error` | in `necFrame` every belief is known on both other readings, in `skepticFrame` a belief is false everywhere, and `KnowsNothing hyperbolicCert` holds in both | On a hyperbolic standard the verdict "knows nothing" is the same for someone who cannot be wrong and for someone who believes an impossibility. |
 | `infallible_escape` | `Believes (KnowsNothing infallibleCert) true ∧ KnowsNothing infallibleCert true` (in `boolFrame`) | On the infallibility reading, "I know nothing for certain" can be believed truly. |
 | `nonEquivalence_escape` | `Believes (KnowsNothing (relCert threeRel)) a ∧ KnowsNothing (relCert threeRel) a` | With a non-transitive indistinguishability relation, "I know nothing for certain" can be believed truly. |
 | `infallible_report_not_known` | believing p and "I believe p" without `Knows infallibleCert (Believes p)` (in `reportFrame`) | On the infallibility reading, believing p and believing "I believe p" do not give certainty that one believes p. |

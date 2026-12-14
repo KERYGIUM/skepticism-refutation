@@ -27,6 +27,11 @@ about every thesis of that shape at once, and then applies it.
   certain" makes it false.
 * `not_knows_cannotKnow`, `not_knows_knowsNothing`: on every standard, nobody knows with
   certainty that nothing can be known with certainty.
+* `cannotKnow_false_if_believable`, `cannotKnow_true_only_if_unbelievable`: "nothing can be known
+  for certain" is false in every situation as soon as believing it is possible in one; it can be
+  true of a person only if that person could not possibly believe it.
+* `believing_noBeliefs_false`, `noBeliefs_not_believed`: "I have no beliefs" cannot be believed
+  truly.
 * `cogito_internal`, `cogito_infallible`: on both readings, whoever believes they have a belief
   knows it with certainty; so `cogito_refutes_internal`, `cogito_refutes_infallible`.
 * `retreat_known`, `second_retreat_collapses`: on the hallucination reading, the retreat "it's
@@ -127,11 +132,27 @@ theorem believing_cannotKnow_false_infallible {w : F.Sit}
     ¬ CannotKnowAnything infallibleCert w :=
   believing_cannotKnowAnything_false infallibleCert_countsNecessary hb
 
-/-- Wherever believing "nothing can be known for certain" is possible at all, its negation is
-true: its falsity is a precondition of believing it. -/
+/-- In every situation where "nothing can be known for certain" is believed, it is false. -/
 theorem cannotKnow_belief_implies_negation {C : Standard F} (hC : CountsNecessaryCertain C) :
     ∀ w, Believes (CannotKnowAnything C) w → ¬ CannotKnowAnything C w :=
   fun _ hb => believing_cannotKnowAnything_false hC hb
+
+/-- **"Nothing can be known for certain" is false wherever believing it is merely possible.** If
+in some situation counted as possible the person believes it, it is false in *every* situation,
+including situations in which the person does not believe it. -/
+theorem cannotKnow_false_if_believable {C : Standard F} (hC : CountsNecessaryCertain C)
+    {P : F.Sit → Prop} (h : ∃ u, P u ∧ Believes (CannotKnow C P) u) (w : F.Sit) :
+    ¬ CannotKnow C P w := by
+  obtain ⟨u, hu, hb⟩ := h
+  exact fun hw => believing_cannotKnow_false hC hu hb hw
+
+/-- **"Nothing can be known for certain" can be true of a person only if that person could not
+possibly believe it.** If it is true, there is no situation counted as possible in which the
+person believes it. -/
+theorem cannotKnow_true_only_if_unbelievable {C : Standard F} (hC : CountsNecessaryCertain C)
+    {P : F.Sit → Prop} {w : F.Sit} (ht : CannotKnow C P w) :
+    ∀ u, P u → ¬ Believes (CannotKnow C P) u :=
+  fun u hu hb => cannotKnow_false_if_believable hC ⟨u, hu, hb⟩ w ht
 
 /-! ## Knowledge with further conditions
 
@@ -267,6 +288,20 @@ theorem retreat_refutes_infallible {T : Claim F} {w : F.Sit} (hmp : ClosedUnderM
     (hcond : Believes (fun v => Believes T v → HasBelief v) w)
     (hBT : Believes (Believes T) w) : ¬ KnowsNothing (infallibleCert (F := F)) w :=
   cogito_refutes_infallible (retreat_gives_cogito hmp hcond hBT)
+
+/-! ## "I have no beliefs" -/
+
+/-- English: “The person has no beliefs: there is no claim the person believes.” -/
+def NoBeliefs : Claim F := fun w => ¬ HasBelief w
+
+/-- **Believing "I have no beliefs" makes it false.** Whoever believes it has a belief, namely
+that one. -/
+theorem believing_noBeliefs_false {w : F.Sit} (h : Believes NoBeliefs w) : ¬ NoBeliefs w :=
+  fun hn => hn ⟨_, h⟩
+
+/-- So whoever truly has no beliefs does not believe that they have none. -/
+theorem noBeliefs_not_believed {w : F.Sit} (h : NoBeliefs w) : ¬ Believes NoBeliefs w :=
+  fun hb => believing_noBeliefs_false hb h
 
 /-! ## Where the retreat lands -/
 
