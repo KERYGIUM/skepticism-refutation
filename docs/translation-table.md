@@ -34,6 +34,9 @@ and in `docs/summary.md`; `scripts/check-english.sh` checks this.
 | `KnowsNothing C` | `fun w => ∀ φ, ¬ Knows C φ w` | I know nothing for certain: here and now the person knows no claim with certainty. |
 | `HasBelief` | `fun w => ∃ φ, Believes φ w` | The person has a belief: there is at least one claim the person believes. |
 | `NoBeliefs` | `fun w => ¬ HasBelief w` | The person has no beliefs: there is no claim the person believes. |
+| `SuspendsAll` (`Blocks`) | `fun w => ∀ φ, Suspends φ w` | The person suspends judgement on everything: for every claim, the person believes neither the claim nor its negation. |
+| `SelfFalsifying T` (`Blocks`) | `∀ w, Believes T w → ¬ T w` | A claim is self-falsifying if the claim is false in every situation in which the person believes the claim. |
+| `AllOrNothing T` (`Blocks`) | `∀ v w, T v ↔ T w` | A claim is all-or-nothing if the claim has the same truth value in every situation. |
 | `KnowsNothingTouched C` | `fun w => ∀ φ, Touched φ w → ¬ Knows C φ w` | Nothing one could be hallucinating about is known: the person knows with certainty no claim they could be hallucinating about. |
 
 ## Properties of theses (`Skepticism/Core.lean`)
@@ -90,6 +93,16 @@ and in `docs/summary.md`; `scripts/check-english.sh` checks this.
 | `retreat_gives_cogito`, `retreat_refutes_infallible` | `ClosedUnderMP w → Believes (fun v => Believes T v → HasBelief v) w → Believes (Believes T) w → …` | "That is my belief", plus one modus ponens from a necessary truth, gives "I have a belief", which refutes "I know nothing for certain" on the infallibility reading. |
 | `accepting_the_theorem` | `ClosedUnderMP w → Believes T w → Believes (Believes T) w → Believes (fun v => Believes T v → ¬ T v) w → Believes T w ∧ Believes (fun v => ¬ T v) w` | Whoever believes the thesis, that it is their belief, and the theorem's conclusion, and reasons by modus ponens, believes both the thesis and its negation. |
 | `cannotKnow_belief_implies_negation` | `CountsNecessaryCertain C → ∀ w, Believes (CannotKnowAnything C) w → ¬ CannotKnowAnything C w` | Wherever "nothing can be known for certain" is believed, it is false. |
+| `selfFalsifying_of_denies` | `(∀ w, Believes T w → Q w) → (∀ w, T w → ¬ Q w) → SelfFalsifying T` | A claim is false whenever believed if believing the claim supplies exactly what the claim denies. |
+| `selfFalsifying_of_implies_noBeliefs` | `(∀ w, T w → NoBeliefs w) → SelfFalsifying T` | Every claim that implies "I believe nothing" is false whenever believed. |
+| `noBeliefs_selfFalsifying`, `suspendsAll_selfFalsifying` | `SelfFalsifying NoBeliefs`; `SelfFalsifying SuspendsAll` | "I believe nothing" and "I suspend judgement on everything" are false whenever believed. |
+| `mightBe_iff_of_internal`, `mightBe_iff_of_allOrNothing` | `Internal ψ → (MightBe ψ w ↔ ψ w)`; `AllOrNothing T → (MightBe T w ↔ T w)` | Adding "for all I can tell, … might be true" does not soften a claim about one's own mind or an all-or-nothing claim. |
+| `mightBe_noBeliefs_selfFalsifying`, `mightBe_suspendsAll_selfFalsifying` | `SelfFalsifying (MightBe NoBeliefs)`; `SelfFalsifying (MightBe SuspendsAll)` | "For all I can tell, I might believe nothing" and "… might be suspending judgement on everything" are false whenever believed. |
+| `allOrNothing_selfFalsifying`, `selfFalsifying_of_implies_cannotKnow` | `CountsNecessaryCertain C → AllOrNothing T → (∀ w, T w → ¬ Knows C T w) → SelfFalsifying T`; `… → (∀ w, T w → CannotKnowAnything C w) → SelfFalsifying T` | Every all-or-nothing claim that rules out its own being known for certain, or implies "nothing can be known for certain", is false whenever believed. |
+| `cannotKnow_selfFalsifying`, `mightBe_cannotKnow_selfFalsifying` | `CountsNecessaryCertain C → SelfFalsifying (CannotKnowAnything C)`; `… → SelfFalsifying (MightBe (CannotKnowAnything C))` | "Nothing can be known for certain" and "for all I can tell, nothing might be knowable for certain" are false whenever believed. |
+| `knowsNothing_selfFalsifying`, `mightBe_knowsNothing_selfFalsifying` | `SelfFalsifying (KnowsNothing internalCert)`; `SelfFalsifying (MightBe (KnowsNothing internalCert))` | "I know nothing for certain" and "for all I can tell, I might know nothing for certain" are false whenever believed (hallucination reading). |
+| `unsure_unsure_known` | `Suspends (Suspends X) w → Believes (Suspends (Suspends X)) w → Knows internalCert (Suspends (Suspends X)) w` | "I'm unsure whether I'm unsure", held and true, is known for certain. |
+| `believes_selfFalsifying_false_belief` | `SelfFalsifying T → Believes T w → ∃ φ, Believes φ w ∧ ¬ φ w` | Whoever believes a claim that is false whenever believed holds a false belief. |
 | `report_excludes_nothing` | `Believes φ w → Touched φ w → ∃ v, Believes φ v ∧ ¬ φ v` | If one could be hallucinating about p, "I believe p" is compatible with "not p". |
 | `attitude_independent` | `(¬ ∃ v, ∀ γ, Γ γ → γ v) → (∀ γ, Γ γ → Believes γ w) → ∃ γ, Γ γ ∧ Believes γ w ∧ ¬ γ w` | Whoever believes every member of a set of claims that cannot all be true believes something false. |
 | `hedges_internal_for_every_claim` | `Internal (Believes X) ∧ Internal (Suspends X) ∧ Internal (AppearsTo A X) ∧ Internal (MightBe X) ∧ Internal (DoubtfulGivenEvidence cr low X)`, for every `X` | Whatever X is about, every hedge on X is a claim about the speaker's own mind. |

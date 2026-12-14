@@ -6,6 +6,8 @@ appears here word for word; `scripts/check-english.sh` verifies this. Nothing in
 claimed beyond what the named theorem states.*
 
 The short version, as numbered headlines, is at the top of the [README](../README.md#headlines-in-plain-english).
+The results arranged as a ladder, from no conditions upward, with a test for new sentences, are in
+[`building-blocks.md`](building-blocks.md).
 
 ## 1. The position examined
 
@@ -27,6 +29,9 @@ Each line is the definition the theorems use, in plain words. The Lean name is i
 - The person believes a claim in a situation if the mental state the person is in there includes believing it. [`Believes`]
 - The person has a belief: there is at least one claim the person believes. [`HasBelief`]
 - The person has no beliefs: there is no claim the person believes. [`NoBeliefs`]
+- The person suspends judgement on everything: for every claim, the person believes neither the claim nor its negation. [`SuspendsAll`]
+- A claim is self-falsifying if the claim is false in every situation in which the person believes the claim. [`SelfFalsifying`]
+- A claim is all-or-nothing if the claim has the same truth value in every situation. [`AllOrNothing`]
 - A claim is necessary if it is true in every possible situation. [`Necessary`]
 - An argument is valid if no possible situation makes all of its premises true and its conclusion false. [`Valid`]
 

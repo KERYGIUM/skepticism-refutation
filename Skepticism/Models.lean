@@ -345,4 +345,76 @@ theorem hyperbolic_ignores_error :
     exact ⟨⟨hb true, hb, fun v _ => hb v⟩, ⟨hb true, hb, fun v _ => hb v⟩⟩
   · exact ⟨fun _ => False, sk_believes_impossible (fun _ h => h) true, fun _ h => h⟩
 
+/-! ## Building blocks -/
+
+/-- **Every building-block claim can be believed**, so "false whenever believed" is never empty:
+in `unitFrame`, where the person believes every claim, each one is believed. -/
+theorem blocks_believable :
+    Believes (F := unitFrame) NoBeliefs () ∧ Believes (F := unitFrame) SuspendsAll () ∧
+      Believes (F := unitFrame) (MightBe NoBeliefs) () ∧
+      Believes (F := unitFrame) (MightBe SuspendsAll) () ∧
+      Believes (F := unitFrame) (CannotKnowAnything internalCert) () ∧
+      Believes (F := unitFrame) (MightBe (CannotKnowAnything internalCert)) () ∧
+      Believes (F := unitFrame) (KnowsNothing internalCert) () ∧
+      Believes (F := unitFrame) (MightBe (KnowsNothing internalCert)) () :=
+  ⟨trivial, trivial, trivial, trivial, trivial, trivial, trivial, trivial⟩
+
+theorem allOrNothing_selfFalsifying_hypotheses_consistent :
+    CountsNecessaryCertain (F := skepticFrame) internalCert ∧
+      AllOrNothing (CannotKnowAnything (F := skepticFrame) internalCert) ∧
+      (∀ w, CannotKnowAnything (F := skepticFrame) internalCert w →
+        ¬ Knows internalCert (CannotKnowAnything internalCert) w) :=
+  ⟨internalCert_countsNecessary, cannotKnow_allOrNothing _ _, fun w h hk => h w trivial _ hk⟩
+
+/-- Situations are pairs (mental state, how the world is). In mental state `true` the person
+believes exactly the claims true at the situations with that mental state; in mental state
+`false` the person believes exactly the claims true in every situation. -/
+def nestedFrame : Frame.{0, 0} where
+  Sit := Bool × Bool
+  Mind := Bool
+  mind := Prod.fst
+  bel := fun m φ => (m = true ∧ ∀ s, φ s ↔ s.1 = true) ∨ (m = false ∧ ∀ s, φ s)
+
+/-- A claim about the world. -/
+def nX : Claim nestedFrame := fun s => s.2 = true
+
+theorem nested_unsure (s : nestedFrame.Sit) : Suspends nX s := by
+  constructor
+  · rintro (⟨_, h⟩ | ⟨_, h⟩)
+    · exact Bool.noConfusion ((h (true, false)).mpr rfl)
+    · exact Bool.noConfusion (h (true, false))
+  · rintro (⟨_, h⟩ | ⟨_, h⟩)
+    · exact ((h (true, true)).mpr rfl) rfl
+    · exact h (true, true) rfl
+
+theorem nested_not_believes_unsure (b : Bool) : ¬ Believes (Suspends nX) (true, b) := by
+  rintro (⟨_, h⟩ | ⟨h, _⟩)
+  · exact Bool.noConfusion ((h (false, false)).mp (nested_unsure _))
+  · exact Bool.noConfusion h
+
+theorem nested_not_believes_not_unsure (b : Bool) :
+    ¬ Believes (fun s => ¬ Suspends nX s) (true, b) := by
+  rintro (⟨_, h⟩ | ⟨h, _⟩)
+  · exact ((h (true, false)).mpr rfl) (nested_unsure _)
+  · exact Bool.noConfusion h
+
+theorem nested_unsure_unsure_iff (s : nestedFrame.Sit) :
+    Suspends (Suspends nX) s ↔ s.1 = true := by
+  obtain ⟨a, b⟩ := s
+  cases a
+  · constructor
+    · intro h
+      exact absurd (Or.inr ⟨rfl, nested_unsure⟩) h.1
+    · intro h
+      exact Bool.noConfusion h
+  · exact ⟨fun _ => rfl, fun _ => ⟨nested_not_believes_unsure b, nested_not_believes_not_unsure b⟩⟩
+
+/-- **A person can be unsure whether they are unsure, and believe that they are.** In
+`nestedFrame`, at the situation `(true, true)`, the person is unsure whether they are unsure
+about a claim about the world, and believes this report: the hypotheses of `unsure_unsure_known`
+hold together. -/
+theorem unsure_unsure_hypotheses_consistent :
+    Suspends (Suspends nX) (true, true) ∧ Believes (Suspends (Suspends nX)) (true, true) :=
+  ⟨(nested_unsure_unsure_iff _).mpr rfl, Or.inl ⟨rfl, nested_unsure_unsure_iff⟩⟩
+
 end Skepticism

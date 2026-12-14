@@ -328,6 +328,53 @@ depends on anything beyond Lean's three standard axioms (`propext`, `Classical.c
 #assert_standard_axioms Skepticism.tiger_doubtful
 #print axioms Skepticism.tiger_contrast
 #assert_standard_axioms Skepticism.tiger_contrast
+-- Skepticism/Blocks.lean
+#print axioms Skepticism.selfFalsifying_of_denies
+#assert_standard_axioms Skepticism.selfFalsifying_of_denies
+#print axioms Skepticism.believes_selfFalsifying_false_belief
+#assert_standard_axioms Skepticism.believes_selfFalsifying_false_belief
+#print axioms Skepticism.believing_gives_belief
+#assert_standard_axioms Skepticism.believing_gives_belief
+#print axioms Skepticism.selfFalsifying_of_implies_noBeliefs
+#assert_standard_axioms Skepticism.selfFalsifying_of_implies_noBeliefs
+#print axioms Skepticism.noBeliefs_selfFalsifying
+#assert_standard_axioms Skepticism.noBeliefs_selfFalsifying
+#print axioms Skepticism.suspendsAll_implies_noBeliefs
+#assert_standard_axioms Skepticism.suspendsAll_implies_noBeliefs
+#print axioms Skepticism.suspendsAll_selfFalsifying
+#assert_standard_axioms Skepticism.suspendsAll_selfFalsifying
+#print axioms Skepticism.mightBe_iff_of_internal
+#assert_standard_axioms Skepticism.mightBe_iff_of_internal
+#print axioms Skepticism.noBeliefs_internal
+#assert_standard_axioms Skepticism.noBeliefs_internal
+#print axioms Skepticism.suspendsAll_internal
+#assert_standard_axioms Skepticism.suspendsAll_internal
+#print axioms Skepticism.mightBe_noBeliefs_selfFalsifying
+#assert_standard_axioms Skepticism.mightBe_noBeliefs_selfFalsifying
+#print axioms Skepticism.mightBe_suspendsAll_selfFalsifying
+#assert_standard_axioms Skepticism.mightBe_suspendsAll_selfFalsifying
+#print axioms Skepticism.cannotKnow_allOrNothing
+#assert_standard_axioms Skepticism.cannotKnow_allOrNothing
+#print axioms Skepticism.mightBe_iff_of_allOrNothing
+#assert_standard_axioms Skepticism.mightBe_iff_of_allOrNothing
+#print axioms Skepticism.mightBe_allOrNothing
+#assert_standard_axioms Skepticism.mightBe_allOrNothing
+#print axioms Skepticism.allOrNothing_selfCertifying
+#assert_standard_axioms Skepticism.allOrNothing_selfCertifying
+#print axioms Skepticism.allOrNothing_selfFalsifying
+#assert_standard_axioms Skepticism.allOrNothing_selfFalsifying
+#print axioms Skepticism.selfFalsifying_of_implies_cannotKnow
+#assert_standard_axioms Skepticism.selfFalsifying_of_implies_cannotKnow
+#print axioms Skepticism.cannotKnow_selfFalsifying
+#assert_standard_axioms Skepticism.cannotKnow_selfFalsifying
+#print axioms Skepticism.mightBe_cannotKnow_selfFalsifying
+#assert_standard_axioms Skepticism.mightBe_cannotKnow_selfFalsifying
+#print axioms Skepticism.knowsNothing_selfFalsifying
+#assert_standard_axioms Skepticism.knowsNothing_selfFalsifying
+#print axioms Skepticism.mightBe_knowsNothing_selfFalsifying
+#assert_standard_axioms Skepticism.mightBe_knowsNothing_selfFalsifying
+#print axioms Skepticism.unsure_unsure_known
+#assert_standard_axioms Skepticism.unsure_unsure_known
 -- Skepticism/Undermining.lean
 #print axioms Skepticism.undermining_self_defeat
 #assert_standard_axioms Skepticism.undermining_self_defeat
@@ -441,3 +488,17 @@ depends on anything beyond Lean's three standard axioms (`propext`, `Classical.c
 #assert_standard_axioms Skepticism.worldOnly_knowsNothing
 #print axioms Skepticism.hyperbolic_ignores_error
 #assert_standard_axioms Skepticism.hyperbolic_ignores_error
+#print axioms Skepticism.blocks_believable
+#assert_standard_axioms Skepticism.blocks_believable
+#print axioms Skepticism.allOrNothing_selfFalsifying_hypotheses_consistent
+#assert_standard_axioms Skepticism.allOrNothing_selfFalsifying_hypotheses_consistent
+#print axioms Skepticism.nested_unsure
+#assert_standard_axioms Skepticism.nested_unsure
+#print axioms Skepticism.nested_not_believes_unsure
+#assert_standard_axioms Skepticism.nested_not_believes_unsure
+#print axioms Skepticism.nested_not_believes_not_unsure
+#assert_standard_axioms Skepticism.nested_not_believes_not_unsure
+#print axioms Skepticism.nested_unsure_unsure_iff
+#assert_standard_axioms Skepticism.nested_unsure_unsure_iff
+#print axioms Skepticism.unsure_unsure_hypotheses_consistent
+#assert_standard_axioms Skepticism.unsure_unsure_hypotheses_consistent

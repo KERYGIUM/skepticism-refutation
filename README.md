@@ -35,6 +35,10 @@ sentence, and every main theorem next to its English statement:
 [`docs/translation-table.md`](docs/translation-table.md). Literature and sources:
 [`docs/research.md`](docs/research.md).
 
+**Start here:** [`docs/building-blocks.md`](docs/building-blocks.md) sets out the results as a
+ladder. The bottom rung needs no conditions; each higher rung adds one condition and proves more;
+and a three-question test decides most new sentences of this kind.
+
 ## Headlines in plain English
 
 Two labels are used below. **N** is the claim "Nothing can be known for certain." **M** is the
@@ -265,6 +269,7 @@ was written and then removed as out of scope; it is preserved in commit `4a28742
 | `Skepticism/Necessity.lean` | Counterexamples: infallibility, belief-changing relation, hyperbolic standard, reports. |
 | `Skepticism/Probability.lean` | Credence readings, Lewis's dictum, extreme credence in the thesis. |
 | `Skepticism/Pyrrhonism.lean` | Suspension, the urbane and rustic Pyrrhonist, the mixed stance. |
+| `Skepticism/Blocks.lean` | The building blocks: the one rule, and the ladder of claims that are false whenever believed. |
 | `Skepticism/Hedges.lean` | Softer ways of speaking: every hedge, on every claim, is about oneself; the tigers example. |
 | `Skepticism/Undermining.lean` | Undermining theses (determinism, evolution) and their bridge premise. |
 | `Skepticism/Paraconsistent.lean` | The LP escape. |

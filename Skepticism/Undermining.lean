@@ -1,7 +1,7 @@
 /-
 Copyright (c) 2026. Released under the MIT license.
 -/
-import Skepticism.Hedges
+import Skepticism.Blocks
 
 /-!
 # Undermining theses: determinism, evolution, and the like
