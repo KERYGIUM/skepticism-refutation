@@ -5,7 +5,7 @@
 # axiom names are ignored.
 set -euo pipefail
 cd "$(dirname "$0")/.."
-python3 -I - README.md docs/summary.md docs/translation-table.md docs/research.md <<'PY'
+python3 -I - README.md docs/summary.md docs/translation-table.md docs/research.md docs/open-items.md <<'PY'
 import re, sys, glob
 aud = open("docs/axiom-audit.txt").read()
 thms = set(re.findall(r"^'Skepticism\.(.+?)' ", aud, re.M))

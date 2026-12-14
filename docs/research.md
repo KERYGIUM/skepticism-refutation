@@ -247,8 +247,8 @@ the restricted thesis and not the root (`thesis_credence_extreme`,
 Both have the shape formalized in `Undermines`: a thesis that, if true, strips every belief of
 some status. `undermining_self_defeat` and `norm_self_defeat` prove what that shape delivers;
 `undermining_needs_bridge` proves that without the bridge premise (the very premise critics
-reject) nothing follows. In the conversation that prompted this project, the friend *granted* the
-bridge ("I already believe nothing can be known"); a compatibilist determinist would not.
+reject) nothing follows. A person who answers "determinism undermines knowledge" with "I already
+believe nothing can be known" has *granted* the bridge; a compatibilist determinist would not.
 
 ### 2.6 Transcendental arguments and Stroud
 

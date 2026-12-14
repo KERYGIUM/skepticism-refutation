@@ -5,6 +5,8 @@ claim is given in brackets. Every English sentence that the Lean files attach to
 appears here word for word; `scripts/check-english.sh` verifies this. Nothing in this summary is
 claimed beyond what the named theorem states.*
 
+The short version, as numbered headlines, is at the top of the [README](../README.md#headlines-in-plain-english).
+
 ## 1. The position examined
 
 The position: a person believes, without claiming to know, that nothing can be known for certain.

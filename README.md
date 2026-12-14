@@ -35,6 +35,100 @@ sentence, and every main theorem next to its English statement:
 [`docs/translation-table.md`](docs/translation-table.md). Literature and sources:
 [`docs/research.md`](docs/research.md).
 
+## Headlines in plain English
+
+Two labels are used below. **N** is the claim "Nothing can be known for certain." **M** is the
+claim "I believe N": the retreat "it's just my belief". "Knowing for certain" means what people
+who hold N mean by it: believing something true with no possibility of being wrong. The
+theorem behind each headline is named in brackets; open questions not yet proved are listed in
+[`docs/open-items.md`](docs/open-items.md).
+
+### N and the retreat to belief
+
+1. **Whoever believes N believes something false.** N says that in *no possible* situation is
+   anything known for certain, so it does not change from one situation to another
+   [`cannotKnow_necessary_of_true`]. If it were true, it would be true no matter what, so its
+   holder could not be wrong about it. Then whoever believes it would know it for certain, which
+   is exactly what N says cannot happen [`believing_cannotKnow_false`].
+2. **"N, and that's just my belief" can never be true.** Calling N a belief instead of knowledge
+   changes nothing: the trouble is not a claim to know, but that a true belief in N would
+   automatically be certain knowledge. This holds whether "certain" means "no hallucination could
+   make it false", "I could not be wrong about it" or "100% probability"
+   [`retreat_sentence_inconsistent`, `believing_cannotKnow_false_internal`,
+   `believing_cannotKnow_false_infallible`, `believing_cannotKnow_false_prob`].
+3. **Nobody can know N for certain** [`not_knows_cannotKnow`].
+4. **Said sincerely, M is itself something known for certain**, when "certain" means "no
+   hallucination could make it false". Hallucination opens a gap between the mind and the world,
+   and M is about the mind. So whoever believes N, and believes M, knows M for certain, and N is
+   false [`retreat_known`, `retreat_refutes`, `knowsNothing_of_cannotKnow`].
+5. **Retreating a second time collapses.** On the same reading, "I believe that I believe it, but
+   I'm not certain that I believe it" implies "I don't believe it" [`second_retreat_collapses`].
+6. **Someone whose confidence follows the rules of probability cannot be "85% sure" of N.**
+   Because N is all-or-nothing, that confidence must be 100% or 0% [`thesis_credence_extreme`].
+
+### "I could be hallucinating"
+
+7. **"I could be hallucinating" can only make claims about the outside world uncertain.** It never
+   reaches logic or arithmetic, claims about one's own mind, or N itself
+   [`not_touched_of_necessary`, `not_touched_of_internal`, `cannotKnow_not_touched_of_true`].
+8. **The narrower claim "nothing about the outside world can be known for certain" survives.** It
+   is true by its holder's own definitions, it does not apply to itself, and it allows beliefs
+   about the world, only not certain knowledge of them [`restricted_thesis_true_internal`,
+   `restricted_thesis_known`, `restricted_position_consistent`].
+9. **It holds for everyone alike.** Every valid argument anyone gives for a claim they could be
+   hallucinating about has a premise they could be hallucinating about [`uncertainty_inherits`].
+
+### Pyrrhonism: suspending judgement
+
+10. **A Pyrrhonist stays consistent only by believing nothing that his own inner state leaves
+    open: nothing about the outside world** [`pyrrhonist_no_open_belief`].
+    - He may not believe, for example, "Determinism is true", "You are wrong about X", "There is a
+      chair here" or "AI could predict anything", as long as these are things he cannot settle
+      from the inside, which is what the hallucination premise says [`pyrrhonist_no_open_belief`].
+    - He may believe claims about his own mind, for example "It appears to me that there is a
+      chair" or "I am not taking a position on determinism": such claims are never left open by
+      his inner state [`internal_not_open`, `believes_internal`].
+    - If he believes N, headline 1 applies to him like anyone else [`believing_cannotKnow_false`].
+11. **Holding back from a claim when challenged, while believing it at the same moment, is a
+    contradiction** [`mixed_stance_inconsistent`].
+12. **A Pyrrhonist with no beliefs at all is consistent, and so is one who believes only how
+    things appear to him** [`rustic_pyrrhonian`, `urbane_pyrrhonian`].
+
+### Appearing versus believing
+
+13. **"It appears to me that X" is a different claim from "X".** The first is about one's own
+    mind; the second is about the world. A person can know for certain how things appear while
+    holding no view on how they are [`urbane_knows_appearance`, `urbane_suspends_world`].
+14. **Only believing X makes a person answerable for X.** Someone who says "it appears to me that
+    N" without believing N is not caught by headline 1, because he does not believe N
+    [`urbane_suspends_thesis`].
+15. **The appearance report does not rescue N either.** It is about the mind, so if it is true and
+    believed, it is known for certain, and N is false of that person
+    [`urbane_not_knowsNothing`, `urbane_cannotKnow_false`]. A Pyrrhonist does not mind, because he never asserted N.
+16. **That "it appears" can differ from "I believe" is assumed for the Pyrrhonist, not proved.**
+    The project shows the assumption is consistent [`urbane_pyrrhonian`]. If someone's "it
+    appears" is belief under another name, headlines 1 and 2 apply to him in full
+    [`believing_cannotKnow_false`].
+
+### Transcendental arguments
+
+17. **"φ is true wherever anyone has beliefs" and "I could be hallucinating about φ" cannot both be
+    held** [`touched_not_precondition`, `precondition_iff_untouched`].
+18. **If a claim is true wherever anyone has beliefs, whoever believes it knows it for certain**
+    [`precondition_known_internal`, `precondition_known_infallible`].
+19. **Headline 1 is itself an argument of this kind:** from "someone believes N" to "N is false"
+    [`retorsion_cannotKnow`].
+20. **Nothing about the outside world follows from premises about one's own mind alone**
+    [`barrier`]. An argument that God's existence is true wherever anyone has beliefs needs a
+    premise this project does not contain; the project argues neither for nor against it.
+
+### What all of this depends on
+
+21. **The holder's own definition: believing something true, with certainty, is knowing it.**
+    Adding further conditions to knowing changes the results only if the added condition can fail
+    even for logic and arithmetic [`knows_and`, `countsNecessaryCertain_and`,
+    `hyperbolic_escape`].
+
 ## 1. The ladder of strength used
 
 1. **Contradiction:** the position's own commitments cannot all be true.
