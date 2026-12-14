@@ -17,13 +17,17 @@ expected to be short.
 4. **TAG as an explicit, labelled hypothesis.** A module stating "God's existence is true in every
    possible situation in which anyone has beliefs" as a named assumption, and proving what
    follows from it. Conditional by design: the assumption carries all the weight.
-5. **"Determinism might be true" is a claim about one's own position.** "For all I can tell from
-   the inside, X" depends only on the mental state, so it is certain when true and believed, and it
-   is consistent with the restricted thesis. Same proof shape as `not_touched_of_internal`.
-6. **"I doubt X".** Decide what "doubt" means: a report of one's own state ("I am unsure whether
-   X"), which the Pyrrhonian stance permits by `internal_not_open`; or "X is probably false",
-   which needs a model of probability for the Pyrrhonist. Then prove which readings the
-   Pyrrhonian stance permits.
+5. **Every hedge is a claim about oneself.** "I am unsure whether X", "it appears to me that X"
+   and "for all I can tell, X might be true" each depend only on the speaker's mental state. So,
+   by `internal_true_believed_known`, each is known for certain when it is true and held (on the
+   hallucination reading), and so each, held truly, makes N false. One-line lemmas per hedge.
+   Would support a headline: no retreat to a weaker way of speaking gets below certainty.
+6. **What it takes for N to be true of a person.** On the hallucination reading, a person of whom
+   "I know nothing for certain" is true holds no true claim about their own mind and no necessary
+   truth. Composition of `internal_true_believed_known` and `internalCert_countsNecessary`. This
+   is the precise version of "only someone with no beliefs about himself could have N be true of
+   him": it concerns N being *true of* a person, not the person being consistent. Also decide
+   whether to model "I doubt X" read as "X is probably false".
 7. **N is false wherever believing it is merely possible.** Since N is the same in every
    situation, if the person believes N in any situation counted as possible, N is false in every
    situation, including ones where nobody believes it. Follows from `believing_cannotKnow_false`

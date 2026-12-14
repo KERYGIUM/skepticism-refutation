@@ -118,9 +118,12 @@ theorem behind each headline is named in brackets; open questions not yet proved
     [`precondition_known_internal`, `precondition_known_infallible`].
 19. **Headline 1 is itself an argument of this kind:** from "someone believes N" to "N is false"
     [`retorsion_cannotKnow`].
-20. **Nothing about the outside world follows from premises about one's own mind alone**
-    [`barrier`]. An argument that God's existence is true wherever anyone has beliefs needs a
-    premise this project does not contain; the project argues neither for nor against it.
+20. **Nothing one could be hallucinating about follows from premises one could not be
+    hallucinating about** [`barrier`]. So an argument from "I believe" to God's existence needs a
+    bridge premise beyond facts about one's own mind: that God's existence is true in every
+    possible situation in which anyone has beliefs. If that premise holds, God's existence is
+    something no one with beliefs could be hallucinating about [`precondition_iff_untouched`].
+    This project contains no such premise and argues neither for nor against it.
 
 ### What all of this depends on
 
