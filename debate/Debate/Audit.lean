@@ -1,4 +1,4 @@
-import Debate.Survivors
+import Debate.Speaking
 
 /-! # Axiom audit: which basic logical axioms each main theorem uses. -/
 
@@ -15,3 +15,6 @@ import Debate.Survivors
 #print axioms Debate.answer_yes
 #print axioms Debate.answer_no
 #print axioms Debate.the_question
+#print axioms Debate.false_or_not_meant
+#print axioms Debate.disagreeing_refutes_no_beliefs
+#print axioms Debate.no_beliefs_no_disagreement

@@ -7,8 +7,8 @@ and nothing else is affected.
 **What it is for.** In a debate, someone says "we can't really know anything", or "we can't know
 anything *for certain*". This folder gives you the questions to ask. It also proves, with a
 computer checking every step, that each answer they can give either refutes their claim or is
-false. The only person it does not catch is someone who believes nothing at all, and that person
-has no position for you to argue against.
+false. The only person it does not catch is someone who believes nothing at all. Such a person
+can still talk as much as they like, but they cannot disagree with you (Move 7).
 
 ## The one trick behind every move
 
@@ -92,6 +92,33 @@ Move 4.
 claiming that your sentence is the only thing in the world that can be known; not even "I have at
 least one belief" could be. [`exception_concedes`]
 
+### Move 7. "I'm a skeptic. I have no beliefs."
+
+**Do not say "then you can't debate".** They can obviously talk, and the proofs never say
+otherwise: the examples include a skeptic who says "I have no beliefs" and "you're wrong" while
+believing nothing, and that is consistent. [`talking_skeptic_consistent`] The point is not about
+talking. It is about meaning what you say.
+
+**Ask: "Do you believe what you just said?"**
+
+- **Yes.** Then you have at least one belief, namely that one. So what you said is false.
+- **No.** Then you have told me something you don't believe. Why should I treat it as your view?
+
+Either way, "I have no beliefs" is false, or it is not meant. [`false_or_not_meant`]
+
+**Then ask the question that matters: "Do you think I'm wrong?"**
+
+- **Yes.** That is a belief. So you do have beliefs, and "I have no beliefs" is false.
+  [`disagreeing_refutes_no_beliefs`]
+- **No.** Then we don't disagree, and there is nothing for us to debate. They can keep talking,
+  but nothing they say counts against your view. [`no_beliefs_no_disagreement`]
+
+**The careful skeptic's answer.** The ancient Pyrrhonists said: "I'm not telling you what I
+believe. I'm only reporting how things seem to me." Ask: **"Do you believe things seem that way
+to you?"** If yes, they have at least one belief, and the question in Move 4 applies: they know
+something for certain. [`believer_has_a_belief`, `answer_yes`] If no, they are back to saying
+things they don't mean.
+
 ### The general form. "Nothing is X", offered to you as X.
 
 Whatever the quality X is (known, certain, well supported, reasonable, probable), suppose someone
@@ -104,8 +131,10 @@ but my view is reasonable"), they have admitted that something is reasonable. [`
 1. **The silent skeptic.** This person believes nothing at all: not the skeptical claim, not "I
    am a skeptic", and not even "I have no beliefs". That last sentence is true of them, but they
    cannot believe it without making it false. This person is consistent.
-   [`silent_skeptic_consistent`] In a debate, though, they have no position for you to answer. As
-   soon as they tell you what they think, they are in one of the moves above.
+   [`silent_skeptic_consistent`] They can still talk, even say "you're wrong", without
+   contradiction. [`talking_skeptic_consistent`] What they cannot do is disagree with you,
+   because disagreeing is believing that you are wrong. [`no_beliefs_no_disagreement`] As soon
+   as they mean anything they say, they are in one of the moves above.
 2. **The quiet believer.** This person believes "nothing can be known for certain" but has never
    formed the belief "I have at least one belief". They are consistent until you ask the question
    in Move 4. [`quiet_believer_consistent`]
@@ -147,6 +176,7 @@ but my view is reasonable"), they have admitted that something is reasonable. [`
 | `Debate/Knowing.lean` | Move 3, with premise A. |
 | `Debate/Certainty.lean` | Move 4 and the question, with premises B and C. |
 | `Debate/Survivors.lean` | Who is left standing, and why each premise is needed: small checked examples. |
+| `Debate/Speaking.lean` | Move 7: talking is not believing; "Do you think I'm wrong?" |
 | `Debate/Audit.lean` | Which basic logical axioms each main theorem uses. Most use none. |
 
 To check everything, run `lake build` in this folder (Lean 4.36.0, no other libraries).
