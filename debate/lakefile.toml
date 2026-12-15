@@ -1,0 +1,11 @@
+name = "Debate"
+version = "0.1.0"
+defaultTargets = ["Debate"]
+
+[leanOptions]
+autoImplicit = false
+# Any warning (including "declaration uses 'sorry'") fails the build.
+warningAsError = true
+
+[[lean_lib]]
+name = "Debate"
